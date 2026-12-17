@@ -4586,5 +4586,38 @@
       e.currentTarget.classList.toggle('text-lichen', !state.particlesEnabled);
     });
   </script>
+
+  <!-- Update Available Banner -->
+  <div id="updateBanner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] hidden">
+    <div class="bg-[#4B543B] border border-white/10 rounded-xl px-5 py-3 shadow-2xl flex items-center gap-4 modal-pop">
+      <div class="flex items-center gap-2">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+        </span>
+        <span class="text-sm font-medium text-[#f4f6f2]">An update is available — please refresh</span>
+      </div>
+      <button onclick="window.location.reload()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[#f4f6f2] text-xs font-bold transition active:scale-95 uppercase tracking-wider">Refresh</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const CURRENT_VERSION = "2.4.0";
+      function checkUpdate() {
+        fetch(window.location.href, { cache: 'no-store' })
+          .then(res => res.text())
+          .then(html => {
+            const match = html.match(/CURRENT_VERSION\s*=\s*"([^"]+)"/);
+            if (match && match[1] !== CURRENT_VERSION) {
+              const banner = document.getElementById('updateBanner');
+              if (banner) banner.classList.remove('hidden');
+            }
+          })
+          .catch(err => console.warn('Update check failed:', err));
+      }
+      setInterval(checkUpdate, 60000);
+    })();
+  </script>
 </body>
 </html>
