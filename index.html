@@ -11,7 +11,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     /* Tailwind configuration using RGB CSS custom properties so opacity modifiers (/95, /80, /60, etc.) work reliably */
-    tailwind.config = {
+    if (window.tailwind) {
+      tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -40,6 +41,7 @@
         },
       },
     };
+    }
   </script>
   <style>
     :root {
@@ -55,16 +57,16 @@
       --bg-elevated: #1b1b20;
       --bg-elevated-rgb: 27 27 32;
       --bg-input: #0a0a0d;
-      --border-color: rgba(255, 255, 255, 0.08);
+      --border-color: rgba(255, 255, 255, 0.06);
       --accent: #4b543b;
       --accent-rgb: 75 84 59;
       --accent-deep-rgb: 56 64 43;
       --accent-hover: #97ad7f;
       --accent-hover-rgb: 151 173 127;
       --accent-soft: rgba(75, 84, 59, 0.28);
-      --accent-border: rgba(151, 173, 127, 0.42);
-      --canopy-glow: rgba(75, 84, 59, 0.14);
-      --canopy-mist: rgba(151, 173, 127, 0.04);
+      --accent-border: rgba(151, 173, 127, 0.28);
+      --canopy-glow: transparent;
+      --canopy-mist: transparent;
       --text-main: #f4f4f5;
       --text-main-rgb: 244 244 245;
       --text-muted: #9898a3;
@@ -86,59 +88,54 @@
       overflow: hidden;
     }
 
-    /* Sleek Dark Backdrop with Subtle Moss Accent Aura */
+    /* Clean Matte Dark Chat Surface */
     .forest-canopy {
       background-color: var(--bg-chat);
-      background-image:
-        radial-gradient(ellipse 75% 48% at 50% -14%, var(--canopy-glow), transparent 65%),
-        radial-gradient(ellipse 48% 38% at 92% 96%, var(--canopy-mist), transparent 62%);
     }
 
-    /* Sleek Obsidian Backdrop for Auth Screen */
+    /* Matte Obsidian Backdrop for Auth Screen */
     .forest-auth-bg {
-      background-color: rgb(var(--bg-rail-rgb) / 0.97);
-      background-image:
-        radial-gradient(ellipse 55% 42% at 50% 0%, var(--canopy-glow), transparent 65%),
-        radial-gradient(ellipse 42% 36% at 88% 92%, var(--canopy-mist), transparent 60%);
+      background-color: rgb(var(--bg-rail-rgb) / 0.98);
     }
 
-    /* Sleek Black Glass & Crisp Hairline Depth */
+    /* Layered Matte Surface Depth */
     .sleek-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgb(var(--bg-sidebar-rgb) / 0.96) 100%);
-      box-shadow: 0 28px 68px -20px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      background: rgb(var(--bg-sidebar-rgb) / 1);
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
     }
 
     .sleek-rail-btn {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.45);
+      box-shadow: none;
     }
 
     .sleek-composer {
-      background: linear-gradient(180deg, rgb(var(--bg-elevated-rgb) / 0.96) 0%, rgb(var(--bg-sidebar-rgb) / 0.98) 100%);
-      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: rgb(var(--bg-elevated-rgb) / 0.85);
+      box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.5);
     }
 
     .mori-btn-primary {
-      background: linear-gradient(180deg, rgb(var(--accent-rgb) / 1) 0%, rgb(var(--accent-deep-rgb) / 1) 100%);
-      border: 1px solid rgb(var(--accent-hover-rgb) / 0.36);
+      background: rgb(var(--accent-rgb) / 1);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: #f4f6f2;
-      box-shadow: inset 0 1px 0 rgba(210, 226, 190, 0.16), 0 6px 18px -6px rgba(0, 0, 0, 0.65);
+      box-shadow: none;
     }
     .mori-btn-primary:hover {
-      filter: brightness(1.12);
-      border-color: rgb(var(--accent-hover-rgb) / 0.56);
+      background: rgb(var(--accent-deep-rgb) / 1);
+      filter: brightness(1.08);
+      border-color: rgba(255, 255, 255, 0.14);
     }
     .mori-btn-primary:disabled {
-      opacity: 0.65;
+      opacity: 0.6;
       cursor: not-allowed;
       filter: none;
     }
 
     /* Circular Japanese Bonsai Seal for the Mori brand logo */
     .mori-logo-seal {
-      background: radial-gradient(circle at 30% 24%, #f2f4ef 0%, #dce2d6 100%);
+      background: #e6ebe0;
       color: #1f351e;
-      border: 1px solid var(--accent-border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 18px -6px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: none;
     }
 
     /* Sliding Segmented Control & Smooth Bottom-Resizing Auth Transition */
@@ -441,7 +438,9 @@
   <div id="imageLightboxModal" class="fixed inset-0 z-[105] hidden bg-black/85 backdrop-blur-md items-center justify-center p-4">
     <div class="relative max-w-4xl max-h-[90vh] flex flex-col items-center gap-3 modal-pop">
       <button type="button" id="closeLightboxBtn" aria-label="Close preview"
-        class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-sidebar border border-borderdark text-[#eef3ea] hover:bg-elevated flex items-center justify-center shadow-xl z-10">✕</button>
+        class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-sidebar border border-borderdark text-lichen hover:text-[#f4f4f5] hover:bg-elevated flex items-center justify-center shadow-xl z-10 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
       <img id="lightboxImg" src="" alt="Full preview" class="max-w-full max-h-[80vh] rounded-lg border border-borderdark shadow-2xl object-contain bg-rail" />
       <div class="flex items-center gap-3 text-xs text-lichen">
         <span id="lightboxCaption" class="truncate max-w-md"></span>
@@ -451,10 +450,8 @@
   </div>
 
   <!-- CREATE ACCOUNT / SIGN IN MODAL -->
-  <div id="authModal" class="fixed inset-0 z-50 forest-auth-bg backdrop-blur-xl flex items-start justify-center px-4 pt-[7vh] sm:pt-[11vh] pb-8 overflow-y-auto">
-    <div class="w-full max-w-md border border-borderdark rounded-xl p-6 sm:p-7 sleek-card modal-pop relative overflow-hidden">
-      <div class="absolute -top-24 -right-24 w-52 h-52 rounded-full bg-roseaccent-500/15 blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-44 h-44 rounded-full bg-roseaccent-400/5 blur-3xl pointer-events-none"></div>
+  <div id="authModal" class="fixed inset-0 z-50 forest-auth-bg flex items-start justify-center px-4 pt-[7vh] sm:pt-[11vh] pb-8 overflow-y-auto">
+    <div class="w-full max-w-md shrink-0 border border-borderdark rounded-xl p-6 sm:p-7 sleek-card modal-pop relative overflow-hidden">
 
       <!-- Brand Header (stays anchored at top) -->
       <div class="flex items-center gap-3.5 mb-5 relative">
@@ -480,8 +477,9 @@
         </button>
       </div>
 
-      <!-- Error Alert Box -->
+      <!-- Error & Success Alert Boxes -->
       <div id="authErrorBox" class="hidden mb-4 px-3.5 py-2.5 rounded-lg bg-rose-500/10 border border-rose-500/35 text-xs text-rose-200 leading-relaxed relative"></div>
+      <div id="authSuccessBox" class="hidden mb-4 px-3.5 py-2.5 rounded-lg bg-roseaccent-500/15 border border-roseaccent-400/40 text-xs text-[#dce9ce] leading-relaxed relative"></div>
 
       <!-- Animated Height-Transitioning Forms Container -->
       <div id="authFormsViewport" class="relative px-0.5 -mx-0.5 pb-0.5">
@@ -499,7 +497,7 @@
                 <label for="regUsername" class="block text-[11px] font-semibold uppercase tracking-wider text-lichen">Username</label>
                 <span id="regUsernameHint" class="text-[10px] font-mono text-lichen/75">letters, _, -</span>
               </div>
-              <input id="regUsername" type="text" required minlength="3" maxlength="20" autocomplete="username" placeholder="your_handle"
+              <input id="regUsername" name="reg_handle" type="text" required minlength="3" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="your_handle"
                 class="w-full px-3.5 py-2.5 rounded-lg bg-rail border border-borderdark text-sm text-[#f4f4f5] placeholder-[#71717a] focus:outline-none focus:border-roseaccent-400 transition" />
             </div>
             <div>
@@ -560,8 +558,13 @@
               class="w-full px-3.5 py-2.5 rounded-lg bg-rail border border-borderdark text-sm text-[#f4f4f5] placeholder-[#71717a] focus:outline-none focus:border-roseaccent-400 transition" />
           </div>
 
-          <div>
-            <label for="loginPassword" class="block text-[11px] font-semibold uppercase tracking-wider text-lichen mb-1">Password</label>
+          <div id="loginPasswordGroup">
+            <div class="flex items-center justify-between mb-1">
+              <label for="loginPassword" class="block text-[11px] font-semibold uppercase tracking-wider text-lichen">Password</label>
+              <button type="button" id="forgotPasswordBtn" class="text-[11px] font-medium text-roseaccent-400 hover:underline transition">
+                Forgot password?
+              </button>
+            </div>
             <div class="relative">
               <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password"
                 class="w-full pl-3.5 pr-12 py-2.5 rounded-lg bg-rail border border-borderdark text-sm text-[#f4f4f5] placeholder-[#71717a] focus:outline-none focus:border-roseaccent-400 transition" />
@@ -570,7 +573,7 @@
             </div>
           </div>
 
-          <label class="flex items-center gap-2 text-xs text-lichen cursor-pointer select-none pt-1">
+          <label id="loginRememberRow" class="flex items-center gap-2 text-xs text-lichen cursor-pointer select-none pt-1">
             <input id="loginRemember" type="checkbox" checked class="rounded accent-[#4B543B]" />
             <span>Keep me signed in on this browser</span>
           </label>
@@ -579,6 +582,20 @@
             class="w-full py-2.5 rounded-lg mori-btn-primary font-semibold text-sm transition active:scale-[0.99]">
             Sign In to Mori - Chat →
           </button>
+
+          <div id="resetPasswordActions" class="hidden space-y-2.5 pt-1">
+            <p class="text-[11px] text-lichen leading-relaxed">
+              Enter your email address or username above and we'll send a password reset link to your inbox.
+            </p>
+            <button type="button" id="sendResetEmailBtn"
+              class="w-full py-2.5 rounded-lg mori-btn-primary font-semibold text-sm transition active:scale-[0.99]">
+              Send Password Reset Email →
+            </button>
+            <button type="button" id="backToLoginBtn"
+              class="w-full py-2 rounded-lg border border-borderdark text-xs font-medium text-lichen hover:text-[#f4f4f5] hover:bg-white/5 transition">
+              ← Back to Sign In
+            </button>
+          </div>
         </form>
       </div>
     </div>
@@ -588,7 +605,9 @@
   <div id="userCardModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
     <div class="w-full max-w-sm bg-sidebar border border-borderdark rounded-xl overflow-hidden shadow-2xl modal-pop">
       <div id="cardBanner" class="h-24 w-full bg-[#4B543B] relative">
-        <button type="button" id="closeUserCardBtn" class="absolute top-3 right-3 w-7 h-7 rounded-md bg-black/45 hover:bg-black/70 text-[#eef3ea] text-xs flex items-center justify-center">✕</button>
+        <button type="button" id="closeUserCardBtn" aria-label="Close profile card" class="absolute top-3 right-3 w-7 h-7 rounded-md bg-black/50 hover:bg-black/75 text-[#f4f4f5] flex items-center justify-center transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
       <div class="px-5 pb-5">
         <div class="-mt-10 mb-3 flex items-end justify-between">
@@ -622,7 +641,9 @@
           <p id="settingsEmailLabel" class="text-xs text-lichen truncate">Customize how others see you in Mori - Chat</p>
         </div>
         <button type="button" id="closeProfileModalBtn" aria-label="Close profile studio"
-          class="w-8 h-8 rounded-md hover:bg-white/5 text-lichen hover:text-[#f4f4f5] flex items-center justify-center transition shrink-0">✕</button>
+          class="w-7 h-7 rounded-md hover:bg-white/[0.06] text-lichen hover:text-[#f4f4f5] flex items-center justify-center transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
 
       <!-- Two-Column Body: Controls & Live Preview -->
@@ -726,7 +747,9 @@
           <h2 class="font-display text-base font-bold text-[#eef3ea]">Appearance &amp; Themes</h2>
           <p class="text-xs text-lichen">Choose a forest mood or classic palette for Mori</p>
         </div>
-        <button type="button" id="closeThemeModalBtn" class="w-7 h-7 rounded-md hover:bg-white/5 text-lichen hover:text-[#eef3ea] flex items-center justify-center">✕</button>
+        <button type="button" id="closeThemeModalBtn" aria-label="Close themes" class="w-7 h-7 rounded-md hover:bg-white/[0.06] text-lichen hover:text-[#f4f4f5] flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
       <div id="themeOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
     </div>
@@ -737,7 +760,9 @@
     <div class="w-full max-w-sm bg-sidebar border border-borderdark rounded-xl p-5 shadow-2xl modal-pop">
       <div class="flex items-center justify-between mb-4">
         <h2 class="font-display text-base font-bold text-[#eef3ea]">Create Channel</h2>
-        <button type="button" id="closeChannelModalBtn" class="w-7 h-7 rounded-md hover:bg-white/5 text-lichen hover:text-[#eef3ea] flex items-center justify-center">✕</button>
+        <button type="button" id="closeChannelModalBtn" aria-label="Close" class="w-7 h-7 rounded-md hover:bg-white/[0.06] text-lichen hover:text-[#f4f4f5] flex items-center justify-center transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
       <form id="createChannelForm" class="space-y-3.5">
         <div>
@@ -780,15 +805,18 @@
       <!-- Top Header -->
       <div class="px-5 py-3.5 border-b border-borderdark bg-rail flex items-center justify-between shrink-0 gap-2">
         <div class="flex items-center gap-3 min-w-0">
-          <span id="ownerToolsRoleBadge" class="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/40 text-[11px] font-mono font-semibold text-amber-300 flex items-center gap-1.5 shrink-0">
-            <span>👑</span><span>DEV CONSOLE</span>
+          <span id="ownerToolsRoleBadge" class="px-2 py-0.5 rounded bg-elevated border border-borderdark text-[11px] font-mono font-medium text-lichen flex items-center gap-1.5 shrink-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>DEV CONSOLE</span>
           </span>
           <div class="min-w-0">
-            <h2 class="font-display text-base font-bold text-[#eef3ea] leading-tight truncate">Owner &amp; Administrator Console</h2>
+            <h2 class="font-display text-sm font-semibold text-[#f4f4f5] leading-tight truncate">Owner &amp; Administrator Console</h2>
             <p class="text-xs text-lichen truncate">Manage accounts, emails, ranks, warnings, and server safety.</p>
           </div>
         </div>
-        <button type="button" id="closeAdminPanelBtn" class="w-8 h-8 rounded-md hover:bg-white/5 text-lichen hover:text-[#eef3ea] flex items-center justify-center transition shrink-0">✕</button>
+        <button type="button" id="closeAdminPanelBtn" aria-label="Close console" class="w-7 h-7 rounded-md hover:bg-white/[0.06] text-lichen hover:text-[#f4f4f5] flex items-center justify-center transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
 
       <!-- Mobile Tab Switcher -->
@@ -804,24 +832,28 @@
         <!-- Left Sidebar Nav -->
         <aside class="hidden md:flex w-48 bg-rail border-r border-borderdark flex-col p-3 gap-4 shrink-0 select-none">
           <div>
-            <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-lichen">Directory</div>
-            <button type="button" data-owner-tab="members" class="owner-nav-btn w-full px-2.5 py-2 rounded-lg bg-elevated text-[#eef3ea] text-xs font-semibold flex items-center gap-2 text-left transition">
-              <span>👥</span><span>Members</span>
+            <div class="px-2.5 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-lichen/80">Directory</div>
+            <button type="button" data-owner-tab="members" class="owner-nav-btn w-full px-2.5 py-1.5 rounded-md bg-white/[0.06] text-[#f4f4f5] text-xs font-medium flex items-center gap-2 text-left transition">
+              <svg class="w-4 h-4 text-lichen shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              <span>Members</span>
             </button>
           </div>
           <div>
-            <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-lichen">Telemetry</div>
-            <button type="button" data-owner-tab="audit" class="owner-nav-btn w-full px-2.5 py-2 rounded-lg text-lichen hover:text-[#eef3ea] hover:bg-white/5 text-xs font-medium flex items-center gap-2 text-left transition">
-              <span>🕒</span><span>Audit log</span>
+            <div class="px-2.5 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-lichen/80">Telemetry</div>
+            <button type="button" data-owner-tab="audit" class="owner-nav-btn w-full px-2.5 py-1.5 rounded-md text-lichen hover:text-[#f4f4f5] hover:bg-white/[0.04] text-xs font-medium flex items-center gap-2 text-left transition">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+              <span>Audit log</span>
             </button>
           </div>
           <div>
-            <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-lichen">Server Controls</div>
-            <button type="button" data-owner-tab="community" class="owner-nav-btn w-full px-2.5 py-2 rounded-lg text-lichen hover:text-[#eef3ea] hover:bg-white/5 text-xs font-medium flex items-center gap-2 text-left transition mb-1">
-              <span>🎛</span><span>Channels &amp; Notices</span>
+            <div class="px-2.5 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-lichen/80">Server Controls</div>
+            <button type="button" data-owner-tab="community" class="owner-nav-btn w-full px-2.5 py-1.5 rounded-md text-lichen hover:text-[#f4f4f5] hover:bg-white/[0.04] text-xs font-medium flex items-center gap-2 text-left transition mb-1">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              <span>Channels &amp; Notices</span>
             </button>
-            <button type="button" data-owner-tab="safety" class="owner-nav-btn w-full px-2.5 py-2 rounded-lg text-lichen hover:text-[#eef3ea] hover:bg-white/5 text-xs font-medium flex items-center gap-2 text-left transition">
-              <span>🛡</span><span>Permissions</span>
+            <button type="button" data-owner-tab="safety" class="owner-nav-btn w-full px-2.5 py-1.5 rounded-md text-lichen hover:text-[#f4f4f5] hover:bg-white/[0.04] text-xs font-medium flex items-center gap-2 text-left transition">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Permissions</span>
             </button>
           </div>
         </aside>
@@ -832,9 +864,9 @@
           <div class="px-4 py-3 border-b border-borderdark bg-chatbg space-y-2.5 shrink-0">
             <div class="flex flex-wrap items-center gap-2">
               <div class="relative flex-1 min-w-[200px]">
-                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-lichen">🔍</span>
+                <svg class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-lichen pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/></svg>
                 <input id="ownerSearchInput" type="text" placeholder="Search by username or email..."
-                  class="w-full pl-8 pr-3 py-2 rounded-lg bg-rail border border-roseaccent-400/35 focus:border-roseaccent-400 text-xs text-[#eef3ea] placeholder-[#65705c] focus:outline-none transition" />
+                  class="w-full pl-8 pr-3 py-1.5 rounded-md bg-rail border border-borderdark focus:border-white/20 text-xs text-[#f4f4f5] placeholder-[#71717a] focus:outline-none transition" />
               </div>
               <select id="ownerRankFilter" class="px-3 py-2 rounded-lg bg-rail border border-borderdark text-xs text-mist focus:outline-none">
                 <option value="all">All ranks</option>
@@ -850,21 +882,21 @@
             </div>
 
             <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" data-owner-pill="all" class="owner-pill-btn px-3 py-1 rounded-md border border-roseaccent-400/55 bg-roseaccent-500/35 text-[#eef3ea] text-xs font-semibold transition flex items-center gap-1.5">
-                <span id="pillCountAll" class="font-bold">0</span> <span class="text-[#d3decb] font-normal">All accounts</span>
+              <button type="button" data-owner-pill="all" class="owner-pill-btn px-2.5 py-1 rounded-md bg-white/[0.08] text-[#f4f4f5] text-xs font-medium transition flex items-center gap-1.5">
+                <span id="pillCountAll" class="font-semibold">0</span> <span class="text-lichen font-normal">All accounts</span>
               </button>
-              <button type="button" data-owner-pill="online" class="owner-pill-btn px-3 py-1 rounded-md border border-borderdark bg-rail hover:border-roseaccent-400/35 text-xs text-mist transition flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[#8fb878]"></span>
-                <span id="pillCountOnline" class="font-bold text-[#eef3ea]">0</span> Online now
+              <button type="button" data-owner-pill="online" class="owner-pill-btn px-2.5 py-1 rounded-md bg-white/[0.03] hover:bg-white/[0.06] text-xs text-lichen hover:text-mist transition flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#8fb878]"></span>
+                <span id="pillCountOnline" class="font-semibold text-[#f4f4f5]">0</span> Online now
               </button>
-              <button type="button" data-owner-pill="restricted" class="owner-pill-btn px-3 py-1 rounded-md border border-borderdark bg-rail hover:border-roseaccent-400/35 text-xs text-mist transition">
-                <span id="pillCountRestricted" class="font-bold text-[#eef3ea]">0</span> Restricted
+              <button type="button" data-owner-pill="restricted" class="owner-pill-btn px-2.5 py-1 rounded-md bg-white/[0.03] hover:bg-white/[0.06] text-xs text-lichen hover:text-mist transition">
+                <span id="pillCountRestricted" class="font-semibold text-[#f4f4f5]">0</span> Restricted
               </button>
-              <button type="button" data-owner-pill="warned" class="owner-pill-btn px-3 py-1 rounded-md border border-borderdark bg-rail hover:border-roseaccent-400/35 text-xs text-mist transition">
-                <span id="pillCountWarned" class="font-bold text-[#eef3ea]">0</span> Warned
+              <button type="button" data-owner-pill="warned" class="owner-pill-btn px-2.5 py-1 rounded-md bg-white/[0.03] hover:bg-white/[0.06] text-xs text-lichen hover:text-mist transition">
+                <span id="pillCountWarned" class="font-semibold text-[#f4f4f5]">0</span> Warned
               </button>
-              <button type="button" data-owner-pill="banned" class="owner-pill-btn px-3 py-1 rounded-md border border-borderdark bg-rail hover:border-roseaccent-400/35 text-xs text-mist transition">
-                <span id="pillCountBanned" class="font-bold text-[#eef3ea]">0</span> Banned
+              <button type="button" data-owner-pill="banned" class="owner-pill-btn px-2.5 py-1 rounded-md bg-white/[0.03] hover:bg-white/[0.06] text-xs text-lichen hover:text-mist transition">
+                <span id="pillCountBanned" class="font-semibold text-[#f4f4f5]">0</span> Banned
               </button>
             </div>
           </div>
@@ -944,72 +976,80 @@
   </div>
 
   <!-- RIGHT-CLICK MEMBER MODERATOR CONTEXT MENU -->
-  <div id="memberContextMenu" class="fixed z-[90] hidden w-60 rounded-lg bg-sidebar border border-borderdark shadow-2xl py-1.5 text-xs modal-pop">
+  <div id="memberContextMenu" class="fixed z-[90] hidden w-56 rounded-lg bg-sidebar border border-borderdark shadow-2xl py-1 text-xs modal-pop">
     <div id="ctxMenuHeader" class="px-3 py-1.5 border-b border-borderdark text-[11px] font-mono text-lichen truncate">
       @member
     </div>
-    <button type="button" id="ctxSeeModViewBtn" class="w-full px-3 py-2 text-left text-amber-300 hover:bg-amber-500/10 flex items-center gap-2 font-semibold transition">
-      <span>👁</span><span>See in moderator view</span>
+    <button type="button" id="ctxSeeModViewBtn" class="w-full px-3 py-1.5 text-left text-mist hover:bg-white/[0.06] flex items-center gap-2 font-medium transition">
+      <svg class="w-3.5 h-3.5 text-lichen shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>See in moderator view</span>
     </button>
     <div class="my-1 border-t border-borderdark"></div>
-    <button type="button" id="ctxTimeoutBtn" class="w-full px-3 py-1.5 text-left text-mist hover:bg-white/5 flex items-center gap-2 transition">
-      <span>⏱</span><span>Time out (10 min)</span>
+    <button type="button" id="ctxTimeoutBtn" class="w-full px-3 py-1.5 text-left text-mist hover:bg-white/[0.06] flex items-center gap-2 transition">
+      <svg class="w-3.5 h-3.5 text-lichen shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+      <span>Time out (10 min)</span>
     </button>
-    <button type="button" id="ctxUntimeoutBtn" class="w-full px-3 py-1.5 text-left text-roseaccent-400 hover:bg-roseaccent-400/10 flex items-center gap-2 transition">
-      <span>✓</span><span>Remove timeout</span>
+    <button type="button" id="ctxUntimeoutBtn" class="w-full px-3 py-1.5 text-left text-mist hover:bg-white/[0.06] flex items-center gap-2 transition">
+      <svg class="w-3.5 h-3.5 text-lichen shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>
+      <span>Remove timeout</span>
     </button>
-    <button type="button" id="ctxWarnBtn" class="w-full px-3 py-1.5 text-left text-mist hover:bg-white/5 flex items-center gap-2 transition">
-      <span>⚠️</span><span>Send official warning</span>
+    <button type="button" id="ctxWarnBtn" class="w-full px-3 py-1.5 text-left text-mist hover:bg-white/[0.06] flex items-center gap-2 transition">
+      <svg class="w-3.5 h-3.5 text-lichen shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Send official warning</span>
     </button>
-    <button type="button" id="ctxKickBtn" class="w-full px-3 py-1.5 text-left text-mist hover:bg-white/5 flex items-center gap-2 transition">
-      <span>👢</span><span>Kick from active session</span>
+    <button type="button" id="ctxKickBtn" class="w-full px-3 py-1.5 text-left text-mist hover:bg-white/[0.06] flex items-center gap-2 transition">
+      <svg class="w-3.5 h-3.5 text-lichen shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      <span>Kick from active session</span>
     </button>
     <button type="button" id="ctxBanBtn" class="w-full px-3 py-1.5 text-left text-rose-400 hover:bg-rose-500/10 flex items-center gap-2 transition">
-      <span>🔨</span><span>Ban account</span>
+      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      <span>Ban account</span>
     </button>
     <div id="ctxDevDivider" class="hidden my-1 border-t border-borderdark"></div>
-    <button type="button" id="ctxToggleModBtn" class="hidden w-full px-3 py-1.5 text-left text-sky-300 hover:bg-sky-500/10 flex items-center gap-2 font-semibold transition">
-      <span>🛡</span><span>Grant Moderator role</span>
+    <button type="button" id="ctxToggleModBtn" class="hidden w-full px-3 py-1.5 text-left text-mist hover:bg-white/[0.06] flex items-center gap-2 font-medium transition">
+      <svg class="w-3.5 h-3.5 text-lichen shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Grant Moderator role</span>
     </button>
-    <button type="button" id="ctxOpenAdminBtn" class="hidden w-full px-3 py-1.5 text-left text-lichen hover:bg-white/5 flex items-center gap-2 transition">
-      <span>👑</span><span>Open Owner Console</span>
+    <button type="button" id="ctxOpenAdminBtn" class="hidden w-full px-3 py-1.5 text-left text-lichen hover:bg-white/[0.06] hover:text-mist flex items-center gap-2 transition">
+      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      <span>Open Owner Console</span>
     </button>
   </div>
 
   <!-- MAIN APPLICATION SHELL -->
   <div id="appShell" class="h-screen w-screen flex overflow-hidden relative">
     <!-- COLUMN 1: LEFT RAIL -->
-    <nav aria-label="Mori Rail" class="w-[60px] bg-rail border-r border-borderdark flex flex-col items-center py-3.5 gap-2.5 shrink-0 z-20">
-      <div class="relative flex items-center justify-center w-full">
-        <span class="absolute left-0 w-1 h-7 rounded-r bg-roseaccent-400 shadow-[0_0_12px_var(--accent-hover)]"></span>
+    <nav aria-label="Mori Rail" class="w-[54px] bg-rail border-r border-borderdark flex flex-col items-center py-3 gap-1.5 shrink-0 z-20">
+      <div class="relative flex items-center justify-center w-full mb-1">
+        <span class="absolute left-0 w-0.5 h-6 rounded-r bg-roseaccent-400"></span>
         <button type="button" title="Mori - Forest Chat"
-          class="w-11 h-11 rounded-full mori-logo-seal p-[2px] flex items-center justify-center transition hover:scale-105 overflow-hidden">
+          class="w-9 h-9 rounded-full mori-logo-seal p-[2px] flex items-center justify-center transition hover:opacity-90 overflow-hidden">
           <svg class="w-full h-full" role="img" aria-label="Mori logo">
             <use href="#mori-bonsai-logo" />
           </svg>
         </button>
       </div>
 
-      <div class="w-6 h-px bg-borderdark my-0.5"></div>
+      <div class="w-5 h-px bg-borderdark my-1"></div>
 
       <button type="button" id="railAddChannelBtn" title="Create New Channel"
-        class="w-10 h-10 rounded-lg bg-sidebar hover:bg-roseaccent-500/40 text-lichen hover:text-[#eef3ea] border border-borderdark hover:border-roseaccent-400/40 sleek-rail-btn flex items-center justify-center text-lg font-medium transition">
-        +
+        class="w-9 h-9 rounded-lg bg-transparent hover:bg-white/[0.07] text-lichen hover:text-[#f4f4f5] flex items-center justify-center transition">
+        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
       </button>
 
       <button type="button" id="openThemeModalBtn" title="Change Theme"
-        class="w-10 h-10 rounded-lg bg-sidebar hover:bg-roseaccent-500/40 text-lichen hover:text-[#eef3ea] border border-borderdark hover:border-roseaccent-400/40 sleek-rail-btn flex items-center justify-center text-sm transition">
-        🎨
+        class="w-9 h-9 rounded-lg bg-transparent hover:bg-white/[0.07] text-lichen hover:text-[#f4f4f5] flex items-center justify-center transition">
+        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
       </button>
 
-      <button type="button" id="toggleParticlesBtn" title="Toggle Forest Fireflies"
-        class="w-10 h-10 rounded-lg bg-sidebar text-roseaccent-400 border border-roseaccent-400/35 sleek-rail-btn flex items-center justify-center text-sm transition">
-        ✦
+      <button type="button" id="toggleParticlesBtn" title="Background Atmosphere"
+        class="w-9 h-9 rounded-lg bg-transparent hover:bg-white/[0.07] text-lichen hover:text-[#f4f4f5] flex items-center justify-center transition">
+        <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3zM5 17l.75 2.25L8 20l-2.25.75L5 23l-.75-2.25L2 20l2.25-.75L5 17z"/></svg>
       </button>
 
       <button type="button" id="railInviteBtn" title="Copy Invite Link"
-        class="w-10 h-10 rounded-lg bg-sidebar hover:bg-elevated text-lichen hover:text-[#eef3ea] border border-borderdark sleek-rail-btn flex items-center justify-center text-sm transition mt-auto">
-        🔗
+        class="w-9 h-9 rounded-lg bg-transparent hover:bg-white/[0.07] text-lichen hover:text-[#f4f4f5] flex items-center justify-center transition mt-auto">
+        <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
       </button>
     </nav>
 
@@ -1017,75 +1057,74 @@
     <div id="mobileDrawerBackdrop" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden"></div>
 
     <!-- COLUMN 2: CHANNEL SIDEBAR -->
-    <aside id="channelDrawer" class="fixed lg:static inset-y-0 left-[60px] lg:left-0 z-30 w-64 bg-sidebar border-r border-borderdark flex flex-col h-full transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
-      <div class="px-3.5 pt-3.5 pb-3 border-b border-borderdark shrink-0 space-y-2.5">
+    <aside id="channelDrawer" class="fixed lg:static inset-y-0 left-[54px] lg:left-0 z-30 w-60 bg-sidebar border-r border-borderdark flex flex-col h-full transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <div class="px-3 pt-3 pb-2.5 border-b border-borderdark shrink-0 space-y-2">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full mori-logo-seal p-[1px] flex items-center justify-center shrink-0 overflow-hidden">
+            <span class="w-5 h-5 rounded-full mori-logo-seal p-[1px] flex items-center justify-center shrink-0 overflow-hidden">
               <svg class="w-full h-full" role="img" aria-label="Mori emblem">
                 <use href="#mori-bonsai-logo" />
               </svg>
             </span>
-            <span class="font-display font-bold text-[15px] text-[#eef3ea] tracking-tight">Mori</span>
-            <span class="text-[10px] font-mono text-roseaccent-400/80 uppercase tracking-wider">森</span>
-            <span class="w-2 h-2 rounded-full bg-[#8fb878] shadow-[0_0_8px_rgba(143,184,120,0.75)]" title="Connected to Firebase"></span>
+            <span class="font-display font-semibold text-sm text-[#f4f4f5] tracking-tight">Mori</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#8fb878]" title="Connected to Firebase"></span>
           </div>
           <button type="button" id="sidebarThemeBtn" title="Switch Theme"
-            class="text-[10px] font-mono px-2.5 py-1 rounded-md bg-elevated/80 hover:bg-elevated border border-borderdark text-mist hover:text-[#eef3ea] transition">
+            class="text-[11px] font-medium px-2 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-lichen hover:text-[#f4f4f5] transition">
             Theme
           </button>
         </div>
 
         <button id="openJumpBtn" type="button"
-          class="w-full px-3 py-2 rounded-lg bg-rail/80 hover:bg-rail border border-borderdark flex items-center justify-between text-xs text-lichen transition">
+          class="w-full px-2.5 py-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.07] flex items-center justify-between text-xs text-lichen transition">
           <span>Jump to...</span>
-          <kbd class="px-1.5 py-0.5 rounded bg-elevated text-[10px] font-mono text-mist">⌘K</kbd>
+          <kbd class="px-1.5 py-0.5 rounded bg-white/[0.06] text-[10px] font-mono text-lichen">⌘K</kbd>
         </button>
       </div>
 
-      <div class="flex-1 overflow-y-auto px-2.5 py-3.5 space-y-4">
+      <div class="flex-1 overflow-y-auto px-2 py-3 space-y-4">
         <div>
-          <div class="flex items-center justify-between px-2 mb-2">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-lichen">Text Channels</span>
+          <div class="flex items-center justify-between px-2 mb-1.5">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-lichen/80">Channels</span>
             <button type="button" id="sidebarAddChannelBtn" title="Add Channel"
-              class="w-5 h-5 rounded hover:bg-white/10 text-lichen hover:text-[#eef3ea] flex items-center justify-center text-sm leading-none transition">
-              +
+              class="w-5 h-5 rounded hover:bg-white/[0.07] text-lichen hover:text-[#f4f4f5] flex items-center justify-center transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
             </button>
           </div>
-          <div id="channelList" class="space-y-1"></div>
+          <div id="channelList" class="space-y-0.5"></div>
         </div>
       </div>
 
       <!-- Bottom-Left User Profile Dock + Version Counter -->
-      <div class="p-2 border-t border-borderdark bg-rail/60 shrink-0 space-y-1.5">
-        <div class="p-1.5 rounded-lg border border-borderdark bg-chatbg/85 backdrop-blur-md flex items-center justify-between gap-2">
-          <button type="button" id="openProfileDockBtn" class="flex items-center gap-2.5 min-w-0 flex-1 p-1 rounded-md hover:bg-white/5 text-left transition">
+      <div class="p-2 border-t border-borderdark bg-rail/50 shrink-0 space-y-1.5">
+        <div class="p-1 rounded-lg bg-white/[0.03] flex items-center justify-between gap-1.5">
+          <button type="button" id="openProfileDockBtn" class="flex items-center gap-2 min-w-0 flex-1 p-1 rounded-md hover:bg-white/[0.05] text-left transition">
             <div class="relative shrink-0">
-              <div id="dockAvatar" class="w-8 h-8 rounded-full bg-elevated ring-1 ring-borderdark text-[#eef3ea] font-bold text-xs flex items-center justify-center overflow-hidden">
+              <div id="dockAvatar" class="w-7 h-7 rounded-full bg-elevated text-[#f4f4f5] font-semibold text-xs flex items-center justify-center overflow-hidden">
                 ?
               </div>
-              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#8fb878] ring-2 ring-chatbg"></span>
+              <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#8fb878] ring-2 ring-sidebar"></span>
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1">
-                <span id="dockDisplayName" class="text-xs font-semibold text-[#eef3ea] truncate">Loading...</span>
+                <span id="dockDisplayName" class="text-xs font-medium text-[#f4f4f5] truncate">Loading...</span>
               </div>
               <p id="dockSubtext" class="text-[11px] text-lichen truncate">@username</p>
             </div>
           </button>
 
           <button type="button" id="dockSignOutBtn" title="Sign Out"
-            class="p-2 rounded-md text-lichen hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            class="p-1.5 rounded-md text-lichen hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1" />
             </svg>
           </button>
         </div>
 
         <!-- Bottom-Left Version Counter -->
-        <div class="px-1.5 flex items-center justify-between text-[10px] font-mono text-lichen/80">
+        <div class="px-1.5 flex items-center justify-between text-[10px] font-mono text-lichen/60">
           <span class="flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#8fb878]"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#8fb878]/80"></span>
             <span>Mori v2.4.0</span>
           </span>
           <span>LIVE</span>
@@ -1095,55 +1134,56 @@
 
     <!-- COLUMN 3: MAIN CHAT AREA -->
     <main id="chatDropZone" class="flex-1 forest-canopy flex flex-col min-w-0 h-full relative">
-      <canvas id="particleCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
+      <canvas id="particleCanvas" class="hidden absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
       <!-- Drag-and-Drop Image Upload Overlay -->
-      <div id="dragDropOverlay" class="hidden absolute inset-3 z-40 rounded-xl bg-rail/[0.92] backdrop-blur-xl border-2 border-dashed border-roseaccent-400 flex flex-col items-center justify-center text-center p-6 pointer-events-none">
-        <div class="w-14 h-14 rounded-lg bg-roseaccent-500/35 border border-roseaccent-400/50 flex items-center justify-center text-roseaccent-400 mb-3 shadow-lg">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <div id="dragDropOverlay" class="hidden absolute inset-3 z-40 rounded-xl bg-rail/[0.94] border border-dashed border-roseaccent-400/50 flex flex-col items-center justify-center text-center p-6 pointer-events-none">
+        <div class="w-12 h-12 rounded-lg bg-white/[0.05] flex items-center justify-center text-lichen mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
             <rect x="3" y="3" width="18" height="18" rx="3" />
             <circle cx="8.5" cy="8.5" r="1.5" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21" />
           </svg>
         </div>
-        <h3 class="font-display text-lg font-bold text-[#eef3ea]">Drop image to upload to #<span id="dropOverlayChannel">general</span></h3>
-        <p class="text-xs text-lichen mt-1">Supports PNG, JPG, GIF &amp; WebP · Instant preview before sending</p>
+        <h3 class="font-display text-base font-semibold text-[#f4f4f5]">Drop image to upload to #<span id="dropOverlayChannel">general</span></h3>
+        <p class="text-xs text-lichen mt-1">Supports PNG, JPG, GIF &amp; WebP</p>
       </div>
 
       <!-- Top Channel Header -->
-      <header class="px-4 sm:px-5 py-2.5 border-b border-borderdark bg-sidebar/80 backdrop-blur-md flex items-center justify-between gap-3 shrink-0 z-10">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button type="button" id="mobileChannelsBtn" class="lg:hidden p-1.5 rounded-md hover:bg-white/5 text-lichen hover:text-[#eef3ea]" title="Channels">
-            ☰
+      <header class="px-4 py-2 border-b border-borderdark bg-chatbg flex items-center justify-between gap-3 shrink-0 z-10">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" id="mobileChannelsBtn" class="lg:hidden p-1.5 rounded-md hover:bg-white/[0.06] text-lichen hover:text-[#f4f4f5]" title="Channels">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
           </button>
-          <span class="w-7 h-7 rounded-md bg-roseaccent-500/35 border border-roseaccent-400/25 flex items-center justify-center text-roseaccent-400 font-mono text-sm shrink-0">#</span>
-          <h2 id="activeChannelTitle" class="font-display font-bold text-[15px] text-[#eef3ea] truncate">general</h2>
-          <span class="hidden sm:inline text-borderdark">|</span>
-          <p id="activeChannelTopic" class="hidden sm:block text-xs text-lichen truncate">Everyday hangout &amp; live chat</p>
+          <span class="text-lichen/70 font-mono text-sm shrink-0">#</span>
+          <h2 id="activeChannelTitle" class="font-display font-semibold text-sm text-[#f4f4f5] truncate">general</h2>
+          <span class="hidden sm:inline text-white/10">|</span>
+          <p id="activeChannelTopic" class="hidden sm:block text-xs text-lichen/85 truncate">Everyday hangout &amp; live chat</p>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" id="headerAdminPanelBtn"
-            class="hidden px-3 py-1.5 rounded-md bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-xs font-semibold text-amber-300 flex items-center gap-1.5 transition">
-            <span>👑</span>
+            class="hidden px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-lichen hover:text-[#f4f4f5] flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <span>Admin Console</span>
           </button>
           <button type="button" id="headerInviteBtn"
-            class="px-3 py-1.5 rounded-md bg-elevated/80 hover:bg-elevated border border-borderdark text-xs font-medium text-mist flex items-center gap-1.5 transition">
+            class="px-2.5 py-1 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-lichen hover:text-[#f4f4f5] flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
             <span>Invite</span>
           </button>
-          <button type="button" id="mobileMembersBtn" class="xl:hidden p-1.5 rounded-md hover:bg-white/5 text-lichen hover:text-[#eef3ea]" title="Members">
-            👥
+          <button type="button" id="mobileMembersBtn" class="xl:hidden p-1.5 rounded-md hover:bg-white/[0.06] text-lichen hover:text-[#f4f4f5]" title="Members">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
           </button>
         </div>
       </header>
 
       <!-- Message Feed Stream -->
-      <div id="messageStream" class="flex-1 overflow-y-auto px-4 py-4 space-y-0.5 flex flex-col z-10">
+      <div id="messageStream" class="flex-1 overflow-y-auto px-4 py-3 space-y-0.5 flex flex-col z-10">
         <div id="emptyChannelState" class="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 select-none">
-          <div class="w-12 h-12 rounded-lg bg-elevated border border-borderdark flex items-center justify-center text-xl text-roseaccent-400 mb-3 font-mono">#</div>
-          <p class="text-sm font-semibold text-[#eef3ea]">No messages yet — say hi to start the conversation</p>
-          <p class="text-xs text-lichen mt-1 max-w-xs">Messages are synced live and saved permanently across devices.</p>
+          <div class="w-10 h-10 rounded-lg bg-white/[0.04] flex items-center justify-center text-lg text-lichen mb-3 font-mono">#</div>
+          <p class="text-sm font-medium text-[#f4f4f5]">No messages yet — say hi to start the conversation</p>
+          <p class="text-xs text-lichen mt-1 max-w-xs">Messages are synced live across devices.</p>
         </div>
       </div>
 
@@ -1159,45 +1199,49 @@
       <!-- Reply / Edit Context Banner -->
       <div id="composerContextBar" class="hidden mx-4 px-3 py-1.5 rounded-t-lg bg-elevated border border-b-0 border-borderdark flex items-center justify-between text-xs z-10">
         <div class="flex items-center gap-2 min-w-0">
-          <span id="composerContextLabel" class="font-semibold text-roseaccent-400 shrink-0">Replying to @user</span>
+          <span id="composerContextLabel" class="font-medium text-roseaccent-400 shrink-0">Replying to @user</span>
           <span id="composerContextPreview" class="text-lichen truncate"></span>
         </div>
-        <button type="button" id="cancelContextBtn" class="text-lichen hover:text-[#eef3ea] px-1.5">✕</button>
+        <button type="button" id="cancelContextBtn" aria-label="Cancel" class="text-lichen hover:text-[#f4f4f5] p-1 rounded hover:bg-white/[0.06] transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
 
       <!-- Pending Image / GIF Attachment Tray -->
-      <div id="pendingAttachmentBar" class="hidden mx-4 px-3 py-2.5 rounded-t-lg bg-elevated border border-b-0 border-borderdark flex items-center justify-between gap-3 z-10">
+      <div id="pendingAttachmentBar" class="hidden mx-4 px-3 py-2 rounded-t-lg bg-elevated border border-b-0 border-borderdark flex items-center justify-between gap-3 z-10">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="relative w-14 h-14 rounded-lg bg-rail border border-borderdark overflow-hidden shrink-0 flex items-center justify-center">
-            <img id="pendingAttachmentThumb" src="" alt="Attachment preview" class="w-full h-full object-cover" />
+          <div class="relative w-12 h-12 rounded-md bg-rail overflow-hidden shrink-0 flex items-center justify-center text-lichen">
+            <img id="pendingAttachmentThumb" src="" alt="Attachment preview" class="w-full h-full object-cover" onerror="this.classList.add('hidden')" />
           </div>
           <div class="min-w-0">
-            <div id="pendingAttachmentName" class="text-xs font-semibold text-[#eef3ea] truncate">image.png</div>
-            <div id="pendingAttachmentMeta" class="text-[11px] font-mono text-lichen">Ready to send · Add a caption below</div>
+            <div id="pendingAttachmentName" class="text-xs font-medium text-[#f4f4f5] truncate">image.png</div>
+            <div id="pendingAttachmentMeta" class="text-[11px] font-mono text-lichen">Ready to send</div>
           </div>
         </div>
         <button type="button" id="removeAttachmentBtn" title="Remove attachment"
-          class="w-7 h-7 rounded-md bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-center shrink-0 transition">
-          ✕
+          class="w-7 h-7 rounded-md bg-white/[0.05] hover:bg-rose-500/15 text-lichen hover:text-rose-300 flex items-center justify-center shrink-0 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
       <!-- Link / Image URL Quick Insert Popover -->
       <div id="linkInsertPopover" class="hidden absolute bottom-20 left-4 z-30 w-80 max-w-[calc(100vw-2rem)] rounded-lg bg-sidebar border border-borderdark p-3.5 shadow-2xl modal-pop">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold text-[#eef3ea]">Attach Link or Image URL</span>
-          <button type="button" id="closeLinkPopoverBtn" class="text-lichen hover:text-[#eef3ea] text-xs">✕</button>
+          <span class="text-xs font-semibold text-[#f4f4f5]">Attach Link or Image URL</span>
+          <button type="button" id="closeLinkPopoverBtn" aria-label="Close" class="text-lichen hover:text-[#f4f4f5] p-1 rounded hover:bg-white/[0.06] transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         </div>
         <div class="space-y-2">
           <input id="linkUrlInput" type="url" placeholder="https://example.com or direct .gif / .png link"
-            class="w-full px-3 py-2 rounded-md bg-rail border border-borderdark text-xs text-[#eef3ea] placeholder-[#65705c] focus:outline-none focus:border-roseaccent-400" />
+            class="w-full px-3 py-1.5 rounded-md bg-rail border border-borderdark text-xs text-[#f4f4f5] placeholder-[#71717a] focus:outline-none focus:border-white/20" />
           <div class="flex items-center justify-end gap-1.5">
             <button type="button" id="insertLinkAsTextBtn"
-              class="px-2.5 py-1.5 rounded-md bg-elevated hover:bg-white/10 text-[11px] font-medium text-mist transition">
+              class="px-2.5 py-1.5 rounded-md bg-white/[0.05] hover:bg-white/[0.09] text-[11px] font-medium text-mist transition">
               Insert Link
             </button>
             <button type="button" id="attachUrlAsMediaBtn"
-              class="px-2.5 py-1.5 rounded-md mori-btn-primary text-[11px] font-semibold transition">
+              class="px-2.5 py-1.5 rounded-md mori-btn-primary text-[11px] font-medium transition">
               Embed Image/GIF
             </button>
           </div>
@@ -1207,28 +1251,30 @@
       <!-- Emoji & GIF Picker Popover -->
       <div id="emojiGifPopover" class="hidden absolute bottom-20 right-4 z-30 w-80 sm:w-96 max-w-[calc(100vw-2rem)] rounded-lg bg-sidebar border border-borderdark shadow-2xl overflow-hidden modal-pop">
         <div class="px-3 pt-2.5 pb-2 border-b border-borderdark flex items-center justify-between gap-2 bg-rail">
-          <div class="flex items-center gap-1 bg-chatbg p-1 rounded-md border border-borderdark">
-            <button type="button" id="tabEmojisBtn" class="px-3 py-1 rounded bg-elevated text-[#eef3ea] text-xs font-semibold transition">
+          <div class="flex items-center gap-1 bg-chatbg p-0.5 rounded-md">
+            <button type="button" id="tabEmojisBtn" class="px-3 py-1 rounded bg-elevated text-[#f4f4f5] text-xs font-medium transition">
               Emojis
             </button>
-            <button type="button" id="tabGifsBtn" class="px-3 py-1 rounded text-lichen hover:text-[#eef3ea] text-xs font-semibold transition">
+            <button type="button" id="tabGifsBtn" class="px-3 py-1 rounded text-lichen hover:text-[#f4f4f5] text-xs font-medium transition">
               GIFs
             </button>
           </div>
-          <button type="button" id="closeEmojiGifBtn" class="w-7 h-7 rounded-md hover:bg-white/5 text-lichen hover:text-[#eef3ea] text-xs flex items-center justify-center">✕</button>
+          <button type="button" id="closeEmojiGifBtn" aria-label="Close" class="w-7 h-7 rounded-md hover:bg-white/[0.06] text-lichen hover:text-[#f4f4f5] flex items-center justify-center transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         </div>
 
         <div id="emojiPickerPane" class="p-3 space-y-2.5">
           <input id="emojiSearchInput" type="text" placeholder="Search emojis..."
-            class="w-full px-3 py-1.5 rounded-md bg-rail border border-borderdark text-xs text-[#eef3ea] placeholder-[#65705c] focus:outline-none focus:border-roseaccent-400" />
+            class="w-full px-3 py-1.5 rounded-md bg-rail border border-borderdark text-xs text-[#f4f4f5] placeholder-[#71717a] focus:outline-none focus:border-white/20" />
           <div id="emojiGrid" class="grid grid-cols-8 gap-1 max-h-52 overflow-y-auto pr-0.5"></div>
         </div>
 
         <div id="gifPickerPane" class="hidden p-3 space-y-2.5">
           <div class="flex items-center gap-1.5">
             <input id="gifSearchInput" type="text" placeholder="Search GIFs or paste GIF URL..."
-              class="flex-1 px-3 py-1.5 rounded-md bg-rail border border-borderdark text-xs text-[#eef3ea] placeholder-[#65705c] focus:outline-none focus:border-roseaccent-400" />
-            <button type="button" id="sendCustomGifUrlBtn" class="hidden px-2.5 py-1.5 rounded-md mori-btn-primary text-[11px] font-semibold shrink-0">
+              class="flex-1 px-3 py-1.5 rounded-md bg-rail border border-borderdark text-xs text-[#f4f4f5] placeholder-[#71717a] focus:outline-none focus:border-white/20" />
+            <button type="button" id="sendCustomGifUrlBtn" class="hidden px-2.5 py-1.5 rounded-md mori-btn-primary text-[11px] font-medium shrink-0">
               Use URL
             </button>
           </div>
@@ -1237,33 +1283,33 @@
       </div>
 
       <!-- Message Composer Footer -->
-      <div class="px-4 sm:px-5 pb-3.5 pt-1 shrink-0 z-10">
+      <div class="px-4 pb-3 pt-1 shrink-0 z-10">
         <input id="chatImageFileInput" type="file" accept="image/*" class="hidden" />
-        <form id="messageForm" class="relative flex items-center gap-1.5 sleek-composer border border-borderdark focus-within:border-roseaccent-400/55 rounded-lg px-2.5 py-2 transition">
+        <form id="messageForm" class="relative flex items-center gap-1 sleek-composer border border-borderdark focus-within:border-white/15 rounded-lg px-2 py-1.5 transition">
           <!-- Left Image & Link Buttons Only -->
           <button type="button" id="composerImageBtn" title="Upload Image"
-            class="w-8 h-8 rounded-md hover:bg-white/5 text-lichen hover:text-[#eef3ea] flex items-center justify-center shrink-0 transition">
-            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            class="w-8 h-8 rounded-md hover:bg-white/[0.06] text-lichen hover:text-[#f4f4f5] flex items-center justify-center shrink-0 transition">
+            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
               <rect x="3" y="3" width="18" height="18" rx="3" />
               <circle cx="8.5" cy="8.5" r="1.5" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21" />
             </svg>
           </button>
           <button type="button" id="composerLinkBtn" title="Attach Link or Image URL"
-            class="w-8 h-8 rounded-md hover:bg-white/5 text-lichen hover:text-[#eef3ea] flex items-center justify-center shrink-0 transition">
-            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            class="w-8 h-8 rounded-md hover:bg-white/[0.06] text-lichen hover:text-[#f4f4f5] flex items-center justify-center shrink-0 transition">
+            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" />
             </svg>
           </button>
 
           <!-- Textarea -->
-          <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Message #general — type @ to mention someone"
-            class="w-full bg-transparent text-sm text-mist placeholder-[#71717a] resize-none max-h-36 focus:outline-none leading-relaxed py-1 px-1"></textarea>
+          <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Message #general"
+            class="w-full bg-transparent text-[13.5px] text-mist placeholder-[#71717a] resize-none max-h-36 focus:outline-none leading-snug py-1 px-1.5"></textarea>
 
           <!-- Right Emoji/GIF & Send Button -->
           <button type="button" id="composerEmojiGifBtn" title="Emojis & GIFs"
-            class="w-8 h-8 rounded-md hover:bg-white/5 text-lichen hover:text-[#eef3ea] flex items-center justify-center shrink-0 transition">
-            <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            class="w-8 h-8 rounded-md hover:bg-white/[0.06] text-lichen hover:text-[#f4f4f5] flex items-center justify-center shrink-0 transition">
+            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="9" />
               <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none" />
               <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none" />
@@ -1271,8 +1317,8 @@
             </svg>
           </button>
           <button type="submit" id="sendMsgBtn" title="Send message" aria-label="Send message"
-            class="w-8 h-8 rounded-md mori-btn-primary flex items-center justify-center shrink-0 transition active:scale-95">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            class="w-7 h-7 rounded-md mori-btn-primary flex items-center justify-center shrink-0 transition active:scale-95">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6" />
             </svg>
           </button>
@@ -1281,10 +1327,10 @@
     </main>
 
     <!-- COLUMN 4: MEMBERS SIDEBAR -->
-    <aside id="memberDrawer" class="fixed xl:static inset-y-0 right-0 z-30 w-60 bg-members border-l border-borderdark flex flex-col h-full transform translate-x-full xl:translate-x-0 transition-transform duration-200 shrink-0">
-      <div class="px-3.5 py-3 border-b border-borderdark shrink-0">
-        <h3 class="text-[11px] font-bold uppercase tracking-widest text-lichen">Members</h3>
-        <p id="sidebarStaffHint" class="hidden text-[10px] font-mono text-amber-300/85 mt-1">Right-click a member for mod actions</p>
+    <aside id="memberDrawer" class="fixed xl:static inset-y-0 right-0 z-30 w-56 bg-members border-l border-borderdark flex flex-col h-full transform translate-x-full xl:translate-x-0 transition-transform duration-200 shrink-0">
+      <div class="px-3.5 py-2.5 border-b border-borderdark shrink-0">
+        <h3 class="text-[11px] font-semibold uppercase tracking-wider text-lichen">Members</h3>
+        <p id="sidebarStaffHint" class="hidden text-[10px] text-lichen/70 mt-0.5">Right-click a member for mod actions</p>
       </div>
       <div class="flex-1 overflow-y-auto px-2.5 py-3 space-y-4">
         <div>
@@ -1303,6 +1349,17 @@
   <script>
     window.__moriAppReady = false;
     window.__moriInitError = '';
+    window.__moriPendingSubmitFormId = null;
+
+    window.__moriModuleLoadFailed = function () {
+      if (window.__moriAppReady) return;
+      window.__moriInitError = 'Could not load Firebase scripts (network filter, adblocker, or offline connection).';
+      var box = document.getElementById('authErrorBox');
+      if (box) {
+        box.textContent = window.__moriInitError + ' Try disabling extensions/adblockers or refreshing the page.';
+        box.classList.remove('hidden');
+      }
+    };
 
     window.addEventListener('error', function (e) {
       if (!window.__moriAppReady && e && e.message) {
@@ -1324,6 +1381,11 @@
         box.classList.remove('hidden');
       }
 
+      if (window.location.protocol === 'file:') {
+        window.__moriInitError = 'Opened directly from file://';
+        showFallbackAuthError('Mori cannot sign in when opened directly as a local file (file://). Open the hosted web link or serve this folder over http://localhost.');
+      }
+
       function attachGuard(formId) {
         var form = document.getElementById(formId);
         if (!form) return;
@@ -1331,30 +1393,55 @@
           if (window.__moriAppReady) return;
           e.preventDefault();
           if (window.__moriInitError) {
-            showFallbackAuthError('Mori could not finish loading: ' + window.__moriInitError + '. Try disabling extensions/adblockers or hard-refreshing.');
-          } else {
-            showFallbackAuthError('Still connecting to Mori servers — wait 2 seconds and click again. (If this persists, a browser extension, adblocker, or network filter may be blocking Firebase.)');
+            showFallbackAuthError('Mori could not finish loading: ' + window.__moriInitError + ' Try disabling extensions/adblockers or hard-refreshing.');
+            return;
+          }
+          window.__moriPendingSubmitFormId = formId;
+          var btn = document.getElementById(formId === 'loginForm' ? 'loginSubmitBtn' : 'registerSubmitBtn');
+          if (btn && !btn.disabled) {
+            btn.dataset.origText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Connecting to Mori...';
           }
         });
       }
 
       attachGuard('registerForm');
       attachGuard('loginForm');
+
+      setTimeout(function () {
+        if (window.__moriAppReady) return;
+        if (window.__moriPendingSubmitFormId) {
+          var btnId = window.__moriPendingSubmitFormId === 'loginForm' ? 'loginSubmitBtn' : 'registerSubmitBtn';
+          var btn = document.getElementById(btnId);
+          if (btn) {
+            btn.disabled = false;
+            if (btn.dataset.origText) btn.textContent = btn.dataset.origText;
+          }
+          window.__moriPendingSubmitFormId = null;
+        }
+        if (!window.__moriInitError) {
+          showFallbackAuthError('Firebase is taking longer than expected to connect. Check your internet connection or try disabling adblockers/network filters, then refresh.');
+        }
+      }, 8000);
     })();
   </script>
 
   <!-- FIREBASE & APPLICATION LOGIC -->
-  <script type="module">
+  <script type="module" onerror="window.__moriModuleLoadFailed && window.__moriModuleLoadFailed()">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import {
       getAuth,
       onAuthStateChanged,
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      updateProfile,
       signOut,
       setPersistence,
       browserLocalPersistence,
       browserSessionPersistence,
+      inMemoryPersistence,
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import {
       getDatabase,
@@ -1616,6 +1703,8 @@
       userProfile: null,
       sessionStartMs: Date.now(),
       isRegistering: false,
+      isResetPasswordMode: false,
+      pendingRegistration: null,
       authMode: 'register',
       selectedRegColor: '#b8cfa0',
       channels: { ...DEFAULT_CHANNELS },
@@ -1634,7 +1723,7 @@
       mentionCandidates: [],
       mentionSelectedIndex: 0,
       mentionTriggerStart: -1,
-      particlesEnabled: true,
+      particlesEnabled: false,
       ownerTab: 'members',
       ownerPill: 'all',
       ownerSelectedUid: null,
@@ -1675,12 +1764,28 @@
       return 1;
     }
 
+    const UI_ICONS = {
+      shield: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      alert: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      mute: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+      clock: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>',
+      ghost: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',
+      check: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>',
+      ban: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>',
+      reply: '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path stroke-linecap="round" stroke-linejoin="round" d="M20 18v-2a4 4 0 00-4-4H4"/></svg>',
+      pencil: '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+      trash: '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6m3 0V4a1 1 0 011-1h6a1 1 0 011 1v2"/></svg>',
+      megaphone: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.73 21a2 2 0 01-3.46 0"/></svg>',
+      imageOff: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><line x1="2" y1="2" x2="22" y2="22"/><path stroke-linecap="round" stroke-linejoin="round" d="M10.41 10.41a2 2 0 11-2.83-2.83"/><line x1="13.5" y1="13.5" x2="6" y2="21"/><line x1="18" y1="12" x2="21" y2="15"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.59 3.59A1.99 1.99 0 003 5v14a2 2 0 002 2h14c.55 0 1.05-.22 1.41-.59"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15V5a2 2 0 00-2-2H9"/></svg>',
+      dot: '<svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg>',
+    };
+
     function getRoleBadgeHtml(u) {
       if (isDevUser(u)) {
-        return `<span class="px-1 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-[9px] font-mono font-bold text-amber-300 uppercase shrink-0">DEV</span>`;
+        return `<span class="px-1.5 py-[1px] rounded bg-white/[0.06] border border-white/[0.06] text-[9px] font-mono font-medium text-lichen tracking-wide uppercase shrink-0">DEV</span>`;
       }
       if (isModUser(u)) {
-        return `<span class="px-1 py-0.5 rounded bg-sky-500/15 border border-sky-500/40 text-[9px] font-mono font-bold text-sky-300 uppercase shrink-0">MOD</span>`;
+        return `<span class="px-1.5 py-[1px] rounded bg-white/[0.05] border border-white/[0.06] text-[9px] font-mono font-medium text-lichen tracking-wide uppercase shrink-0">MOD</span>`;
       }
       return '';
     }
@@ -1925,7 +2030,9 @@
         'auth/too-many-requests': 'Too many attempts. Wait a minute and try again.',
         'auth/network-request-failed': 'Network error — check your connection and try again.',
         'auth/operation-not-allowed': 'Email/Password sign-in is disabled in Firebase Console.',
+        'auth/operation-not-supported-in-this-environment': 'Sign-in is not supported in this browser environment (try opening via https:// instead of file:// or enabling web storage).',
         'auth/unauthorized-domain': 'This domain is not yet authorized in Firebase Console → Authentication → Settings.',
+        'timeout': 'Connection to Mori servers timed out. Check your connection and try again.',
         'permission_denied': 'Database rules blocked saving your profile. Check your Firebase Realtime Database rules.',
       };
       if (messages[code]) return messages[code];
@@ -1936,6 +2043,97 @@
         return 'Username contains unsupported characters. Use only letters, numbers, underscores (_), or hyphens (-).';
       }
       return raw || 'Authentication failed. Please try again.';
+    }
+
+    /* Race any async Firebase call against a deadline so restricted networks never hang buttons forever */
+    function withTimeout(promise, ms, label = 'Request') {
+      let timerId;
+      const timeoutPromise = new Promise((_, reject) => {
+        timerId = setTimeout(() => {
+          const err = new Error(`${label} timed out after ${ms}ms`);
+          err.code = 'timeout';
+          reject(err);
+        }, ms);
+      });
+      return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timerId));
+    }
+
+    function sanitizeForRest(value) {
+      if (Array.isArray(value)) return value.map(sanitizeForRest);
+      if (value && typeof value === 'object') {
+        if (Object.prototype.hasOwnProperty.call(value, '.sv')) {
+          return Date.now();
+        }
+        const out = {};
+        for (const [k, v] of Object.entries(value)) {
+          out[k] = sanitizeForRest(v);
+        }
+        return out;
+      }
+      return value;
+    }
+
+    async function rtdbRestRequest(method, path, payload = undefined, idToken = '') {
+      const cleanPath = String(path || '').replace(/^\/+|\/+$/g, '');
+      const base = FIREBASE_CONFIG.databaseURL.replace(/\/+$/, '');
+      const url = `${base}/${cleanPath}.json${idToken ? `?auth=${encodeURIComponent(idToken)}` : ''}`;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      try {
+        const opts = { method, cache: 'no-store', signal: ctrl.signal };
+        if (payload !== undefined) {
+          opts.headers = { 'Content-Type': 'application/json' };
+          opts.body = JSON.stringify(sanitizeForRest(payload));
+        }
+        const res = await fetch(url, opts);
+        if (!res.ok) {
+          const err = new Error(`Database HTTP ${res.status}`);
+          err.code = res.status === 401 || res.status === 403 ? 'permission_denied' : `http_${res.status}`;
+          throw err;
+        }
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function readRtdbNode(path, user = null) {
+      try {
+        const snap = await withTimeout(get(ref(db, path)), 4000, 'Database read');
+        return snap.exists() ? snap.val() : null;
+      } catch (sdkErr) {
+        if (String(sdkErr?.message || '').toLowerCase().includes('permission')) {
+          throw sdkErr;
+        }
+        const token = user ? await withTimeout(user.getIdToken(), 2500, 'Auth token').catch(() => '') : '';
+        return await rtdbRestRequest('GET', path, undefined, token);
+      }
+    }
+
+    async function writeRtdbNode(path, payload, user = null) {
+      try {
+        await withTimeout(set(ref(db, path), payload), 4500, 'Database write');
+      } catch (sdkErr) {
+        if (String(sdkErr?.message || '').toLowerCase().includes('permission')) {
+          throw sdkErr;
+        }
+        const token = user ? await withTimeout(user.getIdToken(), 2500, 'Auth token').catch(() => '') : '';
+        await rtdbRestRequest('PUT', path, payload, token);
+      }
+    }
+
+    async function applyAuthPersistence(remember) {
+      const candidates = remember
+        ? [browserLocalPersistence, browserSessionPersistence, inMemoryPersistence]
+        : [browserSessionPersistence, inMemoryPersistence];
+      for (const persistence of candidates) {
+        try {
+          await withTimeout(setPersistence(auth, persistence), 1800, 'Auth persistence');
+          return;
+        } catch (persErr) {
+          console.warn('Auth persistence fallback:', persErr?.message || persErr);
+        }
+      }
     }
 
     async function writeAuditLog(action, targetUser, details = '') {
@@ -2026,12 +2224,17 @@
     const registerForm = document.getElementById('registerForm');
     const loginForm = document.getElementById('loginForm');
     const authErrorBox = document.getElementById('authErrorBox');
+    const authSuccessBox = document.getElementById('authSuccessBox');
     const authSubtitle = document.getElementById('authSubtitle');
     const regUsernameInput = document.getElementById('regUsername');
     const regUsernameHint = document.getElementById('regUsernameHint');
     const regPasswordInput = document.getElementById('regPassword');
     const regConfirmPasswordInput = document.getElementById('regConfirmPassword');
     const pwMatchHint = document.getElementById('pwMatchHint');
+    const loginPasswordGroup = document.getElementById('loginPasswordGroup');
+    const loginRememberRow = document.getElementById('loginRememberRow');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+    const resetPasswordActions = document.getElementById('resetPasswordActions');
     let authAnimToken = 0;
 
     function normalizeUsernameKey(raw) {
@@ -2048,14 +2251,135 @@
       return cleaned.length >= 3 ? cleaned : `member_${Math.floor(Math.random() * 900 + 100)}`;
     }
 
-    function setAuthError(msg) {
+    function buildProfileData({ uid, email, username, tag = '', accentColor = '#b8cfa0' }) {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      const staffLevel = isDevEmail(cleanEmail) ? 'dev' : 'none';
+      return {
+        uid,
+        email: cleanEmail,
+        username,
+        usernameLower: normalizeUsernameKey(username),
+        displayName: username,
+        tag: tag || (staffLevel === 'dev' ? 'DEV' : ''),
+        bio: 'Exploring Mori - Chat.',
+        accentColor,
+        bannerColor: '#4B543B',
+        avatarUrl: '',
+        staffLevel,
+        customRoles: staffLevel === 'dev' ? ['og', 'verified'] : [],
+        warnings: [],
+        banned: false,
+        muted: false,
+        ghosted: false,
+        timeoutUntil: 0,
+        createdAt: serverTimestamp(),
+      };
+    }
+
+    function setAuthSuccess(msg) {
+      if (!authSuccessBox) return;
+      if (!msg) {
+        authSuccessBox.classList.add('hidden');
+        authSuccessBox.textContent = '';
+      } else {
+        setAuthError('');
+        authSuccessBox.textContent = msg;
+        authSuccessBox.classList.remove('hidden');
+      }
+    }
+
+    function setAuthError(msg, action = null) {
       if (!msg) {
         authErrorBox.classList.add('hidden');
         authErrorBox.textContent = '';
-      } else {
-        authErrorBox.textContent = msg;
-        authErrorBox.classList.remove('hidden');
+        return;
       }
+      if (authSuccessBox) {
+        authSuccessBox.classList.add('hidden');
+        authSuccessBox.textContent = '';
+      }
+      authErrorBox.textContent = '';
+      const span = document.createElement('span');
+      span.textContent = msg;
+      authErrorBox.appendChild(span);
+      if (action && action.label && typeof action.onClick === 'function') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'block mt-1.5 text-[11px] font-semibold text-roseaccent-400 hover:underline';
+        btn.textContent = action.label;
+        btn.addEventListener('click', action.onClick);
+        authErrorBox.appendChild(btn);
+      }
+      authErrorBox.classList.remove('hidden');
+    }
+
+    function setResetPasswordMode(enabled) {
+      state.isResetPasswordMode = Boolean(enabled);
+      setAuthError('');
+      setAuthSuccess('');
+      loginPasswordGroup.classList.toggle('hidden', state.isResetPasswordMode);
+      loginRememberRow.classList.toggle('hidden', state.isResetPasswordMode);
+      loginSubmitBtn.classList.toggle('hidden', state.isResetPasswordMode);
+      resetPasswordActions.classList.toggle('hidden', !state.isResetPasswordMode);
+      authSubtitle.textContent = state.isResetPasswordMode
+        ? 'Reset your Mori - Chat password'
+        : (state.authMode === 'login' ? 'Welcome back — sign in to Mori - Chat' : 'Create an account to step into Mori');
+      authFormsViewport.style.height = 'auto';
+      if (state.isResetPasswordMode) {
+        document.getElementById('loginIdentifier').focus();
+      }
+    }
+
+    async function resolveEmailForIdentifier(rawIdentifier) {
+      const trimmed = String(rawIdentifier || '').trim();
+      if (!trimmed) {
+        return { error: 'Please enter your email address or username.' };
+      }
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+        return { email: trimmed.toLowerCase(), isEmail: true };
+      }
+
+      const handleRaw = trimmed.startsWith('@') ? trimmed.slice(1).trim() : trimmed;
+      if (!handleRaw || handleRaw.includes('@')) {
+        return { error: 'Please enter a valid email address or username.' };
+      }
+
+      const handleKey = normalizeUsernameKey(handleRaw);
+      if (/[.#$[\]\s]/.test(handleKey)) {
+        return { error: 'Usernames cannot contain dots or spaces. Try signing in with your email address.' };
+      }
+
+      let lookupFailed = false;
+      try {
+        const record = await readRtdbNode(`usernames/${handleKey}`);
+        if (record && typeof record.email === 'string' && record.email.trim()) {
+          return { email: record.email.trim().toLowerCase(), isEmail: false };
+        }
+      } catch (lookupErr) {
+        lookupFailed = true;
+        console.warn('Primary username lookup failed:', lookupErr);
+      }
+
+      try {
+        const usersObj = await readRtdbNode('users');
+        if (usersObj && typeof usersObj === 'object') {
+          const match = Object.values(usersObj).find(u =>
+            u && normalizeUsernameKey(u.usernameLower || u.username) === handleKey && typeof u.email === 'string' && u.email.trim()
+          );
+          if (match) {
+            return { email: match.email.trim().toLowerCase(), isEmail: false };
+          }
+        }
+      } catch (usersLookupErr) {
+        console.warn('Fallback users lookup skipped:', usersLookupErr);
+      }
+
+      if (lookupFailed) {
+        return { error: 'Could not look up that username right now. Please sign in with your email address instead.' };
+      }
+      return {
+        error: `No account found for username "@${handleRaw}". Try signing in with your email address instead.`,
+      };
     }
 
     /* Smoothly slides tab pill, cross-fades content & animates bottom edge height while keeping top locked */
@@ -2063,6 +2387,10 @@
       if (mode === state.authMode) return;
       state.authMode = mode;
       setAuthError('');
+      setAuthSuccess('');
+      if (mode !== 'login' && state.isResetPasswordMode) {
+        setResetPasswordMode(false);
+      }
 
       const toLogin = mode === 'login';
       authTabIndicator.classList.toggle('is-login', toLogin);
@@ -2205,7 +2533,7 @@
     }
     renderRegColorSwatches();
 
-    // CREATE ACCOUNT submission (guards against RTDB invalid keys & onAuthStateChanged race condition)
+    // CREATE ACCOUNT submission (guards against RTDB invalid keys, network timeouts & onAuthStateChanged race condition)
     registerForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       setAuthError('');
@@ -2240,56 +2568,59 @@
       try {
         // Optional pre-flight username availability check (fails gracefully if rules restrict pre-auth reads)
         try {
-          const existingSnap = await get(ref(db, `usernames/${usernameLower}`));
-          if (existingSnap.exists()) {
-            setAuthError(`The username @${rawUsername} is already taken. Choose another one.`);
-            return;
+          const existingHandle = await readRtdbNode(`usernames/${usernameLower}`);
+          if (existingHandle) {
+            let isActiveUser = true;
+            if (existingHandle.uid) {
+              try {
+                const ownerRecord = await readRtdbNode(`users/${existingHandle.uid}`);
+                if (ownerRecord === null) isActiveUser = false;
+              } catch { /* keep conservative block if users/ read is restricted */ }
+            }
+            if (isActiveUser) {
+              setAuthError(`The username @${rawUsername} is already taken. Choose another one.`);
+              return;
+            }
           }
         } catch (lookupErr) {
           console.warn('Username availability check skipped:', lookupErr);
         }
 
-        // Prevent Safari private-mode / iframe storage issues from aborting signup
-        try {
-          await setPersistence(auth, browserLocalPersistence);
-        } catch (persErr) {
-          console.warn('Auth persistence fallback:', persErr);
-        }
+        // Prevent Safari private-mode / iframe storage issues from aborting or hanging signup
+        await applyAuthPersistence(true);
 
         // Pause onAuthStateChanged auto-profile creation while we save the user's chosen profile
         state.isRegistering = true;
+        state.pendingRegistration = { email, username: rawUsername, tag, accentColor: state.selectedRegColor };
+        try {
+          sessionStorage.setItem('mori_pending_reg', JSON.stringify(state.pendingRegistration));
+        } catch {}
+
         const cred = await createUserWithEmailAndPassword(auth, email, pw);
         const uid = cred.user.uid;
-        const staffLevel = isDevEmail(email) ? 'dev' : 'none';
-
-        const profileData = {
+        await updateProfile(cred.user, { displayName: rawUsername }).catch(() => {});
+        const profileData = buildProfileData({
           uid,
           email,
           username: rawUsername,
-          usernameLower,
-          displayName: rawUsername,
-          tag: tag || (staffLevel === 'dev' ? 'DEV' : ''),
-          bio: 'Exploring Mori - Chat.',
+          tag,
           accentColor: state.selectedRegColor,
-          bannerColor: '#4B543B',
-          avatarUrl: '',
-          staffLevel,
-          customRoles: staffLevel === 'dev' ? ['og', 'verified'] : [],
-          warnings: [],
-          banned: false,
-          muted: false,
-          ghosted: false,
-          timeoutUntil: 0,
-          createdAt: serverTimestamp(),
-        };
+        });
 
-        // Write primary profile first, then username lookup index separately so partial rule issues don't break signup
-        await set(ref(db, `users/${uid}`), profileData);
+        // Write primary profile first (with REST fallback), then username lookup index
         try {
-          await set(ref(db, `usernames/${usernameLower}`), { uid, email });
+          await writeRtdbNode(`users/${uid}`, profileData, cred.user);
+        } catch (profileWriteErr) {
+          console.warn('Profile save delayed/restricted:', profileWriteErr);
+          showToast('Signed in, but profile sync had a database issue.', 'info');
+        }
+        try {
+          await writeRtdbNode(`usernames/${usernameLower}`, { uid, email }, cred.user);
         } catch (handleErr) {
           console.warn('Username index write skipped:', handleErr);
         }
+        try { sessionStorage.removeItem('mori_pending_reg'); } catch {}
+        state.pendingRegistration = null;
 
         // Enter Mori directly with the exact chosen profile
         state.currentUser = cred.user;
@@ -2302,7 +2633,19 @@
         showToast(`Welcome to Mori, @${rawUsername}!`, 'success');
       } catch (err) {
         console.error('Registration error:', err);
-        setAuthError(mapFirebaseAuthError(err));
+        const code = String(err?.code || '').toLowerCase();
+        if (code === 'auth/email-already-in-use') {
+          setAuthError(mapFirebaseAuthError(err), {
+            label: 'Sign in with this email instead →',
+            onClick: () => {
+              switchAuthTab('login');
+              document.getElementById('loginIdentifier').value = email;
+              document.getElementById('loginPassword').focus();
+            },
+          });
+        } else {
+          setAuthError(mapFirebaseAuthError(err));
+        }
       } finally {
         state.isRegistering = false;
         submitBtn.disabled = false;
@@ -2310,10 +2653,44 @@
       }
     });
 
-    // SIGN IN submission (supports email OR username)
+    async function handlePasswordReset() {
+      setAuthError('');
+      setAuthSuccess('');
+      const resetBtn = document.getElementById('sendResetEmailBtn');
+      const identifier = document.getElementById('loginIdentifier').value.trim();
+
+      resetBtn.disabled = true;
+      resetBtn.textContent = 'Sending reset link...';
+      try {
+        const resolved = await resolveEmailForIdentifier(identifier);
+        if (resolved.error) {
+          setAuthError(resolved.error);
+          return;
+        }
+        await sendPasswordResetEmail(auth, resolved.email);
+        setAuthSuccess(`Password reset email sent to ${resolved.email}. Check your inbox and spam folder.`);
+      } catch (err) {
+        console.error('Password reset error:', err);
+        setAuthError(mapFirebaseAuthError(err));
+      } finally {
+        resetBtn.disabled = false;
+        resetBtn.textContent = 'Send Password Reset Email →';
+      }
+    }
+
+    document.getElementById('forgotPasswordBtn').addEventListener('click', () => setResetPasswordMode(true));
+    document.getElementById('backToLoginBtn').addEventListener('click', () => setResetPasswordMode(false));
+    document.getElementById('sendResetEmailBtn').addEventListener('click', handlePasswordReset);
+
+    // SIGN IN submission (supports email, username, or @username)
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (state.isResetPasswordMode) {
+        handlePasswordReset();
+        return;
+      }
       setAuthError('');
+      setAuthSuccess('');
       const submitBtn = document.getElementById('loginSubmitBtn');
       const identifier = document.getElementById('loginIdentifier').value.trim();
       const pw = document.getElementById('loginPassword').value;
@@ -2328,45 +2705,47 @@
       submitBtn.textContent = 'Signing in...';
 
       try {
-        let emailToUse = identifier.toLowerCase();
-        if (!identifier.includes('@')) {
-          const handleKey = normalizeUsernameKey(identifier);
-          if (/[.#$[\]\s]/.test(handleKey)) {
-            setAuthError('Usernames cannot contain dots or spaces. Try signing in with your email address.');
-            return;
-          }
-          try {
-            const handleSnap = await get(ref(db, `usernames/${handleKey}`));
-            if (!handleSnap.exists() || !handleSnap.val()?.email) {
-              setAuthError(`No account found for username "@${identifier}". Try signing in with your email address.`);
-              return;
-            }
-            emailToUse = handleSnap.val().email;
-          } catch (lookupErr) {
-            console.warn('Username login lookup failed:', lookupErr);
-            setAuthError('Could not look up that username. Please sign in with your email address instead.');
-            return;
-          }
+        const resolved = await resolveEmailForIdentifier(identifier);
+        if (resolved.error) {
+          setAuthError(resolved.error);
+          return;
         }
 
-        try {
-          await setPersistence(auth, remember ? browserLocalPersistence : browserSessionPersistence);
-        } catch (persErr) {
-          console.warn('Auth persistence fallback:', persErr);
-        }
-
-        await signInWithEmailAndPassword(auth, emailToUse, pw);
+        await applyAuthPersistence(remember);
+        await signInWithEmailAndPassword(auth, resolved.email, pw);
+        setAuthSuccess('Signed in! Loading your Mori workspace...');
       } catch (err) {
         console.error('Login error:', err);
-        setAuthError(mapFirebaseAuthError(err));
+        const code = String(err?.code || '').toLowerCase();
+        const needsResetHint = code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found';
+        setAuthError(
+          mapFirebaseAuthError(err),
+          needsResetHint ? { label: 'Forgot password? Reset it here →', onClick: () => setResetPasswordMode(true) } : null
+        );
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Sign In to Mori - Chat →';
       }
     });
 
-    // Mark both auth forms as wired to Firebase so the synchronous guard yields cleanly
+    // Mark both auth forms as wired to Firebase and replay any submit queued during initial load
     window.__moriAppReady = true;
+    if (window.__moriPendingSubmitFormId) {
+      const pendingId = window.__moriPendingSubmitFormId;
+      window.__moriPendingSubmitFormId = null;
+      const pendingForm = document.getElementById(pendingId);
+      const pendingBtn = document.getElementById(pendingId === 'loginForm' ? 'loginSubmitBtn' : 'registerSubmitBtn');
+      if (pendingBtn) {
+        pendingBtn.disabled = false;
+        if (pendingBtn.dataset.origText) pendingBtn.textContent = pendingBtn.dataset.origText;
+      }
+      if (pendingForm) {
+        setTimeout(() => {
+          if (typeof pendingForm.requestSubmit === 'function') pendingForm.requestSubmit();
+          else pendingForm.dispatchEvent(new Event('submit', { cancelable: true }));
+        }, 0);
+      }
+    }
 
     // Sign Out button
     document.getElementById('dockSignOutBtn').addEventListener('click', async () => {
@@ -2377,6 +2756,8 @@
             lastSeen: serverTimestamp(),
           });
         }
+        setAuthError('');
+        setAuthSuccess('');
         await signOut(auth);
         showToast('Signed out cleanly.', 'info');
       } catch (err) {
@@ -2417,11 +2798,11 @@
 
       const badge = document.getElementById('ownerToolsRoleBadge');
       if (isDevUser(p)) {
-        badge.innerHTML = '<span>👑</span><span>DEV CONSOLE</span>';
-        badge.className = 'px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/40 text-[11px] font-mono font-semibold text-amber-300 flex items-center gap-1.5 shrink-0';
+        badge.innerHTML = `${UI_ICONS.shield}<span>DEV CONSOLE</span>`;
+        badge.className = 'px-2 py-0.5 rounded bg-elevated border border-borderdark text-[11px] font-mono font-medium text-lichen flex items-center gap-1.5 shrink-0';
       } else {
-        badge.innerHTML = '<span>🛡</span><span>MOD CONSOLE</span>';
-        badge.className = 'px-2.5 py-1 rounded-md bg-sky-500/10 border border-sky-500/40 text-[11px] font-mono font-semibold text-sky-300 flex items-center gap-1.5 shrink-0';
+        badge.innerHTML = `${UI_ICONS.shield}<span>MOD CONSOLE</span>`;
+        badge.className = 'px-2 py-0.5 rounded bg-elevated border border-borderdark text-[11px] font-mono font-medium text-lichen flex items-center gap-1.5 shrink-0';
       }
 
       document.getElementById('purgeChannelCard').classList.toggle('hidden', !isDevUser(p));
@@ -2466,7 +2847,9 @@
           }
           // Enforce live account ban (Dev can never be locked out)
           if (myRemote.banned && !isDevEmail(user.email)) {
-            showToast('Your account has been banned from Mori - Chat.', 'error');
+            const banMsg = 'Your account has been banned from Mori - Chat.';
+            showToast(banMsg, 'error');
+            setAuthError(banMsg);
             await signOut(auth);
             return;
           }
@@ -2484,7 +2867,9 @@
       const unsubKick = onValue(ref(db, `kicks/${user.uid}`), async snap => {
         const val = snap.val();
         if (val && val.at && val.at > state.sessionStartMs && !isDevEmail(user.email)) {
-          showToast(`You were kicked by ${val.by || 'staff'}.`, 'error');
+          const kickMsg = `You were kicked by ${val.by || 'staff'}.`;
+          showToast(kickMsg, 'error');
+          setAuthError(kickMsg);
           await signOut(auth);
         }
       });
@@ -2543,43 +2928,37 @@
 
       state.currentUser = user;
       state.sessionStartMs = Date.now();
-      authModal.classList.add('hidden');
-      authModal.classList.remove('flex');
+      const emailLower = String(user.email || '').toLowerCase();
+      let pendingReg = state.pendingRegistration;
+      if (!pendingReg) {
+        try {
+          const saved = sessionStorage.getItem('mori_pending_reg');
+          if (saved) pendingReg = JSON.parse(saved);
+        } catch {}
+      }
+      const pendingUsername = (pendingReg && String(pendingReg.email || '').toLowerCase() === emailLower && isValidUsernameFormat(pendingReg.username))
+        ? pendingReg.username.trim()
+        : (isValidUsernameFormat(user.displayName) ? user.displayName.trim() : '');
+      const fallbackBase = pendingUsername || sanitizeFallbackUsername(emailLower);
 
       try {
-        const profileSnap = await get(ref(db, `users/${user.uid}`));
-        const emailLower = String(user.email || '').toLowerCase();
-        const staffLevel = isDevEmail(emailLower) ? 'dev' : 'none';
-
-        if (!profileSnap.exists()) {
-          const fallbackBase = sanitizeFallbackUsername(emailLower);
-          const freshProfile = {
+        const data = await readRtdbNode(`users/${user.uid}`, user);
+        if (!data) {
+          const freshProfile = buildProfileData({
             uid: user.uid,
             email: emailLower,
             username: fallbackBase,
-            usernameLower: fallbackBase.toLowerCase(),
-            displayName: fallbackBase,
-            tag: staffLevel === 'dev' ? 'DEV' : '',
-            bio: 'Exploring Mori - Chat.',
-            accentColor: '#b8cfa0',
-            bannerColor: '#4B543B',
-            avatarUrl: '',
-            staffLevel,
-            customRoles: staffLevel === 'dev' ? ['og', 'verified'] : [],
-            warnings: [],
-            banned: false,
-            muted: false,
-            ghosted: false,
-            timeoutUntil: 0,
-            createdAt: serverTimestamp(),
-          };
-          await set(ref(db, `users/${user.uid}`), freshProfile);
-          await set(ref(db, `usernames/${freshProfile.usernameLower}`), { uid: user.uid, email: emailLower }).catch(() => {});
+            tag: pendingReg?.tag || '',
+            accentColor: pendingReg?.accentColor || '#b8cfa0',
+          });
+          await writeRtdbNode(`users/${user.uid}`, freshProfile, user);
+          await writeRtdbNode(`usernames/${freshProfile.usernameLower}`, { uid: user.uid, email: emailLower }, user).catch(() => {});
           state.userProfile = freshProfile;
         } else {
-          const data = profileSnap.val();
           if (data.banned && !isDevEmail(emailLower)) {
-            showToast('Your account is currently banned from Mori - Chat.', 'error');
+            const banMsg = 'Your account is currently banned from Mori - Chat.';
+            showToast(banMsg, 'error');
+            setAuthError(banMsg);
             await signOut(auth);
             return;
           }
@@ -2587,17 +2966,36 @@
             data.staffLevel = 'dev';
             await update(ref(db, `users/${user.uid}`), { staffLevel: 'dev' }).catch(() => {});
           }
+          if (pendingUsername && (!data.username || data.username.includes('@'))) {
+            data.username = pendingUsername;
+            data.usernameLower = normalizeUsernameKey(pendingUsername);
+            if (!data.displayName || data.displayName.includes('@')) data.displayName = pendingUsername;
+            await update(ref(db, `users/${user.uid}`), {
+              username: data.username,
+              usernameLower: data.usernameLower,
+              displayName: data.displayName,
+            }).catch(() => {});
+          }
           state.userProfile = { ...data, uid: user.uid };
           const safeKey = normalizeUsernameKey(data.usernameLower || data.username);
           if (safeKey && !/[.#$[\]\s]/.test(safeKey)) {
-            set(ref(db, `usernames/${safeKey}`), { uid: user.uid, email: emailLower }).catch(() => {});
+            writeRtdbNode(`usernames/${safeKey}`, { uid: user.uid, email: emailLower }, user).catch(() => {});
           }
         }
       } catch (err) {
         console.error('Profile load error:', err);
-        showToast('Could not load profile data. Check Firebase Database rules.', 'error');
+        state.userProfile = buildProfileData({
+          uid: user.uid,
+          email: emailLower,
+          username: fallbackBase,
+        });
+        showToast('Loaded offline profile fallback; database sync had an error.', 'info');
       }
 
+      setAuthError('');
+      setAuthSuccess('');
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
       updateDockAndRoleUI();
       setupRealtimeData(user);
     });
@@ -2612,8 +3010,8 @@
         const active = ch.id === state.activeChannelId;
         return `
           <button type="button" data-channel-id="${escapeHtml(ch.id)}"
-            class="w-full px-3 py-2 rounded-lg flex items-center gap-2.5 text-left text-xs font-medium transition ${active ? 'bg-roseaccent-500/45 text-[#eef3ea] font-semibold border border-roseaccent-400/30 shadow-sm' : 'text-lichen hover:text-mist hover:bg-white/[0.04] border border-transparent'}">
-            <span class="font-mono ${active ? 'text-roseaccent-400' : 'text-lichen/60'}">#</span>
+            class="w-full px-2.5 py-1.5 rounded-md flex items-center gap-2 text-left text-[13px] transition ${active ? 'bg-white/[0.07] text-[#f4f4f5] font-medium' : 'text-lichen hover:text-mist hover:bg-white/[0.04] font-normal'}">
+            <span class="font-mono text-xs ${active ? 'text-mist' : 'text-lichen/55'}">#</span>
             <span class="truncate">${escapeHtml(ch.name)}</span>
           </button>
         `;
@@ -2647,7 +3045,7 @@
       document.getElementById('activeChannelTitle').textContent = ch.name || channelId;
       document.getElementById('activeChannelTopic').textContent = ch.topic || 'Live Mori chat channel';
       document.getElementById('dropOverlayChannel').textContent = ch.name || channelId;
-      document.getElementById('messageInput').placeholder = `Message #${ch.name || channelId} — type @ to mention someone`;
+      document.getElementById('messageInput').placeholder = `Message #${ch.name || channelId}`;
       updateDocumentTitle();
       renderChannelList();
       closeMobileDrawers();
@@ -2828,9 +3226,9 @@
         empty.id = 'emptyChannelState';
         empty.className = 'flex-1 flex flex-col items-center justify-center text-center py-12 px-4 select-none';
         empty.innerHTML = `
-          <div class="w-12 h-12 rounded-lg bg-elevated border border-borderdark flex items-center justify-center text-xl text-roseaccent-400 mb-3 font-mono">#</div>
-          <p class="text-sm font-semibold text-[#eef3ea]">No messages yet — say hi to start the conversation</p>
-          <p class="text-xs text-lichen mt-1 max-w-xs">Messages are synced live and saved permanently across devices.</p>
+          <div class="w-10 h-10 rounded-lg bg-white/[0.04] flex items-center justify-center text-lg text-lichen mb-3 font-mono">#</div>
+          <p class="text-sm font-medium text-[#f4f4f5]">No messages yet — say hi to start the conversation</p>
+          <p class="text-xs text-lichen mt-1 max-w-xs">Messages are synced live across devices.</p>
         `;
         stream.appendChild(empty);
         return;
@@ -2854,7 +3252,7 @@
         const roleBadge = getRoleBadgeHtml(authorProfile);
         const tagText = authorProfile.tag || msg.authorTag || '';
         const tagPill = tagText
-          ? `<span class="px-1 py-0.2 rounded bg-elevated border border-borderdark text-[9px] font-mono text-mist uppercase shrink-0">${escapeHtml(tagText)}</span>`
+          ? `<span class="px-1.5 py-[1px] rounded bg-white/[0.05] text-[9px] font-mono text-lichen uppercase shrink-0">${escapeHtml(tagText)}</span>`
           : '';
 
         const isMine = msg.uid === myUid;
@@ -2875,20 +3273,20 @@
 
         const row = document.createElement('div');
         row.dataset.msgId = msg.id;
-        row.className = `group relative flex items-start gap-3 px-2.5 py-1 rounded-lg transition ${msg.isSystemNotice ? 'bg-amber-500/10 border border-amber-500/30 my-1.5 py-2' : mentionsMe ? 'bg-roseaccent-500/20 border-l-2 border-roseaccent-400' : 'hover:bg-white/[0.03]'} ${grouped ? 'mt-0' : 'mt-2.5'} ${state.renderedMessageIds.has(msg.id) ? '' : 'msg-enter'}`;
+        row.className = `group relative flex items-start gap-3 px-2.5 py-0.5 rounded-md transition ${msg.isSystemNotice ? 'bg-white/[0.04] border border-borderdark my-1.5 py-2' : mentionsMe ? 'bg-roseaccent-500/15 border-l-2 border-roseaccent-400' : 'hover:bg-white/[0.03]'} ${grouped ? 'mt-0' : 'mt-2'} ${state.renderedMessageIds.has(msg.id) ? '' : 'msg-enter'}`;
 
         // Avatar column (or subtle hover timestamp for grouped consecutive messages)
         const leftCol = document.createElement('div');
-        leftCol.className = 'w-9 shrink-0 flex justify-center';
+        leftCol.className = 'w-8 shrink-0 flex justify-center';
         if (msg.isSystemNotice) {
-          leftCol.innerHTML = `<div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center text-sm">📢</div>`;
+          leftCol.innerHTML = `<div class="w-8 h-8 rounded-md bg-white/[0.06] text-lichen flex items-center justify-center">${UI_ICONS.megaphone}</div>`;
         } else if (grouped) {
-          leftCol.innerHTML = `<span class="text-[9px] font-mono text-lichen/0 group-hover:text-lichen/70 select-none pt-1 transition">${escapeHtml(formatTime(msg.createdAt))}</span>`;
+          leftCol.innerHTML = `<span class="text-[10px] font-mono text-lichen/0 group-hover:text-lichen/60 select-none pt-1 transition">${escapeHtml(formatTime(msg.createdAt))}</span>`;
         } else {
           const avBtn = document.createElement('button');
           avBtn.type = 'button';
-          avBtn.className = 'w-9 h-9 rounded-lg bg-elevated overflow-hidden flex items-center justify-center hover:opacity-90 transition';
-          avBtn.innerHTML = renderAvatarContent(authorProfile, 'w-9 h-9', 'text-xs');
+          avBtn.className = 'w-8 h-8 rounded-md bg-elevated overflow-hidden flex items-center justify-center hover:opacity-90 transition mt-0.5';
+          avBtn.innerHTML = renderAvatarContent(authorProfile, 'w-8 h-8', 'text-[11px]');
           avBtn.addEventListener('click', () => { if (msg.uid) openUserCard(msg.uid); });
           leftCol.appendChild(avBtn);
         }
@@ -2902,7 +3300,7 @@
         if (msg.replyTo && msg.replyTo.authorName) {
           const replyDiv = document.createElement('div');
           replyDiv.className = 'flex items-center gap-1.5 text-[11px] text-lichen mb-0.5 truncate';
-          replyDiv.innerHTML = `<span class="text-roseaccent-400">↳</span><span class="font-semibold text-mist">@${escapeHtml(msg.replyTo.authorName)}</span><span class="truncate opacity-80">${escapeHtml(msg.replyTo.snippet || '[media]')}</span>`;
+          replyDiv.innerHTML = `<span class="text-lichen/70">↳</span><span class="font-medium text-mist">@${escapeHtml(msg.replyTo.authorName)}</span><span class="truncate opacity-75">${escapeHtml(msg.replyTo.snippet || '[media]')}</span>`;
           bodyCol.appendChild(replyDiv);
         }
 
@@ -2912,17 +3310,17 @@
           header.className = 'flex items-center gap-1.5 flex-wrap mb-0.5';
           if (msg.isSystemNotice) {
             header.innerHTML = `
-              <span class="text-xs font-bold text-amber-300">Official Notice</span>
-              <span class="text-[10px] font-mono text-amber-200/70">by ${escapeHtml(displayName)}</span>
+              <span class="text-xs font-semibold text-[#f4f4f5]">Official Notice</span>
+              <span class="text-[11px] text-lichen">by ${escapeHtml(displayName)}</span>
               <span class="text-[10px] font-mono text-lichen/60">${escapeHtml(formatTime(msg.createdAt))}</span>
             `;
           } else {
             header.innerHTML = `
-              <button type="button" data-open-user="${escapeHtml(msg.uid || '')}" class="text-[13px] font-semibold hover:underline transition" style="color:${escapeHtml(displayColor)}">${escapeHtml(displayName)}</button>
+              <button type="button" data-open-user="${escapeHtml(msg.uid || '')}" class="text-[13px] font-medium hover:underline transition" style="color:${escapeHtml(displayColor)}">${escapeHtml(displayName)}</button>
               ${roleBadge}
               ${tagPill}
-              ${msg.isGhosted ? `<span class="px-1 py-0.2 rounded bg-purple-500/20 border border-purple-500/40 text-[9px] font-mono text-purple-300 uppercase">GHOSTED</span>` : ''}
-              <span class="text-[10px] font-mono text-lichen/65 ml-0.5">${escapeHtml(formatTime(msg.createdAt))}</span>
+              ${msg.isGhosted ? `<span class="px-1 py-[1px] rounded bg-white/[0.06] text-[9px] font-mono text-lichen uppercase">GHOSTED</span>` : ''}
+              <span class="text-[10px] font-mono text-lichen/55 ml-0.5">${escapeHtml(formatTime(msg.createdAt))}</span>
             `;
           }
           bodyCol.appendChild(header);
@@ -2931,12 +3329,12 @@
         // Text content
         if (msg.text) {
           const textDiv = document.createElement('div');
-          textDiv.className = `text-sm leading-relaxed break-words ${msg.isSystemNotice ? 'text-amber-100' : 'text-mist'}`;
-          textDiv.innerHTML = formatMessageText(msg.text) + (msg.edited ? ` <span class="text-[10px] font-mono text-lichen/60">(edited)</span>` : '');
+          textDiv.className = `text-[13.5px] leading-[1.45] break-words ${msg.isSystemNotice ? 'text-[#f4f4f5]' : 'text-mist/95'}`;
+          textDiv.innerHTML = formatMessageText(msg.text) + (msg.edited ? ` <span class="text-[10px] font-mono text-lichen/55">(edited)</span>` : '');
           bodyCol.appendChild(textDiv);
         }
 
-        // Image / GIF attachment
+        // Image / GIF attachment with clean broken-image fallback
         if (msg.mediaUrl) {
           const mediaHtml = document.createElement('div');
           mediaHtml.className = 'mt-1.5';
@@ -2944,8 +3342,14 @@
           img.src = msg.mediaUrl;
           img.alt = msg.mediaName || 'Shared image';
           img.loading = 'lazy';
-          img.className = 'max-w-xs sm:max-w-sm max-h-80 rounded-lg border border-borderdark object-contain bg-rail/60 cursor-zoom-in hover:brightness-105 transition shadow-md';
+          img.className = 'max-w-xs sm:max-w-sm max-h-72 rounded-md object-contain cursor-zoom-in hover:brightness-105 transition';
           img.addEventListener('click', () => openLightbox(msg.mediaUrl, msg.mediaName || 'Shared image'));
+          img.addEventListener('error', () => {
+            const fallback = document.createElement('div');
+            fallback.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-white/[0.04] text-[11px] text-lichen';
+            fallback.innerHTML = `${UI_ICONS.imageOff}<span>Image unavailable</span>`;
+            mediaHtml.replaceChildren(fallback);
+          });
           mediaHtml.appendChild(img);
           bodyCol.appendChild(mediaHtml);
         }
@@ -2955,13 +3359,13 @@
           const entries = Object.entries(msg.reactions).filter(([, usersObj]) => usersObj && Object.keys(usersObj).length > 0);
           if (entries.length > 0) {
             const reactBar = document.createElement('div');
-            reactBar.className = 'flex items-center gap-1.5 flex-wrap mt-1.5';
+            reactBar.className = 'flex items-center gap-1 flex-wrap mt-1';
             reactBar.innerHTML = entries.map(([emoji, usersObj]) => {
               const count = Object.keys(usersObj).length;
               const mine = Boolean(usersObj[myUid]);
               return `
                 <button type="button" data-react-msg="${escapeHtml(msg.id)}" data-react-emoji="${escapeHtml(emoji)}"
-                  class="px-2 py-0.5 rounded-md border text-[11px] font-mono flex items-center gap-1 transition ${mine ? 'bg-roseaccent-500/35 border-roseaccent-400/50 text-[#eef3ea]' : 'bg-elevated/70 border-borderdark text-lichen hover:border-roseaccent-400/35'}">
+                  class="px-2 py-0.5 rounded-md text-[11px] font-mono flex items-center gap-1 transition ${mine ? 'bg-white/[0.1] text-[#f4f4f5]' : 'bg-white/[0.04] text-lichen hover:bg-white/[0.07]'}">
                   <span>${escapeHtml(emoji)}</span><span>${count}</span>
                 </button>
               `;
@@ -2975,14 +3379,14 @@
         // Floating Hover Actions Toolbar
         if (!msg.isSystemNotice) {
           const toolbar = document.createElement('div');
-          toolbar.className = 'hidden group-hover:flex items-center gap-0.5 absolute -top-3 right-2 px-1.5 py-1 rounded-md bg-sidebar border border-borderdark shadow-lg z-20';
+          toolbar.className = 'hidden group-hover:flex items-center gap-0.5 absolute -top-3 right-2 px-1 py-0.5 rounded-md bg-sidebar border border-borderdark shadow-lg z-20';
           toolbar.innerHTML = `
             ${['👍', '❤️', '😂', '🔥'].map(em => `
-              <button type="button" data-react-msg="${escapeHtml(msg.id)}" data-react-emoji="${em}" class="px-1.5 py-0.5 rounded hover:bg-white/10 text-xs transition">${em}</button>
+              <button type="button" data-react-msg="${escapeHtml(msg.id)}" data-react-emoji="${em}" class="px-1.5 py-0.5 rounded hover:bg-white/[0.07] text-xs transition">${em}</button>
             `).join('')}
-            <button type="button" data-reply-msg="${escapeHtml(msg.id)}" title="Reply" class="px-1.5 py-0.5 rounded hover:bg-white/10 text-xs text-lichen hover:text-[#eef3ea] transition">↩</button>
-            ${isMine ? `<button type="button" data-edit-msg="${escapeHtml(msg.id)}" title="Edit" class="px-1.5 py-0.5 rounded hover:bg-white/10 text-xs text-lichen hover:text-[#eef3ea] transition">✎</button>` : ''}
-            ${canDelete ? `<button type="button" data-delete-msg="${escapeHtml(msg.id)}" title="Delete" class="px-1.5 py-0.5 rounded hover:bg-rose-500/20 text-xs text-rose-300 transition">🗑</button>` : ''}
+            <button type="button" data-reply-msg="${escapeHtml(msg.id)}" title="Reply" class="p-1 rounded hover:bg-white/[0.07] text-lichen hover:text-[#f4f4f5] transition">${UI_ICONS.reply}</button>
+            ${isMine ? `<button type="button" data-edit-msg="${escapeHtml(msg.id)}" title="Edit" class="p-1 rounded hover:bg-white/[0.07] text-lichen hover:text-[#f4f4f5] transition">${UI_ICONS.pencil}</button>` : ''}
+            ${canDelete ? `<button type="button" data-delete-msg="${escapeHtml(msg.id)}" title="Delete" class="p-1 rounded hover:bg-rose-500/15 text-lichen hover:text-rose-300 transition">${UI_ICONS.trash}</button>` : ''}
           `;
           row.appendChild(toolbar);
         }
@@ -3128,12 +3532,15 @@
 
     function setPendingAttachment(att) {
       state.pendingAttachment = att;
+      const thumb = document.getElementById('pendingAttachmentThumb');
       if (!att) {
         pendingAttachmentBar.classList.add('hidden');
-        document.getElementById('pendingAttachmentThumb').src = '';
+        thumb.src = '';
+        thumb.classList.remove('hidden');
         return;
       }
-      document.getElementById('pendingAttachmentThumb').src = att.dataUrl;
+      thumb.classList.remove('hidden');
+      thumb.src = att.dataUrl;
       document.getElementById('pendingAttachmentName').textContent = att.name || 'Attachment';
       document.getElementById('pendingAttachmentMeta').textContent = att.isUrl ? 'Linked image/GIF · Ready to send' : 'Compressed image · Ready to send';
       pendingAttachmentBar.classList.remove('hidden');
@@ -3278,9 +3685,11 @@
       const grid = document.getElementById('gifGrid');
       grid.innerHTML = items.map(g => `
         <button type="button" data-pick-gif="${escapeHtml(g.url)}" data-gif-title="${escapeHtml(g.title)}"
-          class="relative rounded-md overflow-hidden border border-borderdark hover:border-roseaccent-400 bg-rail aspect-video group transition">
-          <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.title)}" loading="lazy" class="w-full h-full object-cover" />
-          <span class="absolute inset-x-0 bottom-0 px-1.5 py-0.5 bg-black/65 text-[10px] text-[#eef3ea] truncate opacity-0 group-hover:opacity-100 transition">${escapeHtml(g.title)}</span>
+          class="relative rounded-md overflow-hidden bg-white/[0.04] hover:bg-white/[0.08] aspect-video group transition flex items-center justify-center">
+          <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.title)}" loading="lazy" class="w-full h-full object-cover"
+            onerror="this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
+          <div class="hidden flex items-center gap-1.5 px-2 text-[11px] text-lichen">${UI_ICONS.imageOff}<span class="truncate">${escapeHtml(g.title)}</span></div>
+          <span class="absolute inset-x-0 bottom-0 px-1.5 py-0.5 bg-black/70 text-[10px] text-[#f4f4f5] truncate opacity-0 group-hover:opacity-100 transition">${escapeHtml(g.title)}</span>
         </button>
       `).join('');
       grid.querySelectorAll('[data-pick-gif]').forEach(btn => {
@@ -3567,24 +3976,24 @@
       const renderRow = (u, isOnline) => {
         const roleBadge = getRoleBadgeHtml(u);
         const tagBadge = u.tag
-          ? `<span class="px-1 py-0.2 rounded bg-elevated border border-borderdark text-[9px] font-mono text-mist uppercase shrink-0">${escapeHtml(u.tag)}</span>`
+          ? `<span class="px-1 py-[1px] rounded bg-white/[0.05] text-[9px] font-mono text-lichen uppercase shrink-0">${escapeHtml(u.tag)}</span>`
           : '';
         return `
           <button type="button" data-member-uid="${escapeHtml(u.uid)}"
-            class="w-full px-2 py-1.5 rounded-lg hover:bg-white/[0.05] flex items-center gap-2.5 text-left transition ${isOnline ? '' : 'opacity-60 hover:opacity-95'}">
+            class="w-full px-2 py-1 rounded-md hover:bg-white/[0.05] flex items-center gap-2 text-left transition ${isOnline ? '' : 'opacity-55 hover:opacity-90'}">
             <div class="relative shrink-0">
-              <div class="w-8 h-8 rounded-lg bg-elevated overflow-hidden flex items-center justify-center">
-                ${renderAvatarContent(u, 'w-8 h-8', 'text-xs')}
+              <div class="w-7 h-7 rounded-md bg-elevated overflow-hidden flex items-center justify-center">
+                ${renderAvatarContent(u, 'w-7 h-7', 'text-[10px]')}
               </div>
-              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-[#8fb878]' : 'bg-[#545f4d]'} ring-2 ring-members"></span>
+              <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full ${isOnline ? 'bg-[#8fb878]' : 'bg-[#545f4d]'} ring-2 ring-members"></span>
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1">
-                <span class="text-xs font-semibold truncate" style="color:${escapeHtml(u.accentColor || '#e7ede3')}">${escapeHtml(u.displayName || u.username || 'Member')}</span>
+                <span class="text-xs font-medium truncate" style="color:${escapeHtml(u.accentColor || '#e7ede3')}">${escapeHtml(u.displayName || u.username || 'Member')}</span>
                 ${roleBadge}
                 ${tagBadge}
               </div>
-              <p class="text-[11px] text-lichen truncate">${escapeHtml(u.bio || `@${u.username || 'user'}`)}</p>
+              <p class="text-[11px] text-lichen/80 truncate">${escapeHtml(u.bio || `@${u.username || 'user'}`)}</p>
             </div>
           </button>
         `;
@@ -3620,16 +4029,16 @@
 
       document.getElementById('ctxMenuHeader').textContent = `@${target.username || target.displayName || 'member'} · ${target.email || 'no email'}`;
       document.getElementById('ctxBanBtn').innerHTML = target.banned
-        ? '<span>✓</span><span>Unban account</span>'
-        : '<span>🔨</span><span>Ban account</span>';
+        ? `${UI_ICONS.check}<span>Unban account</span>`
+        : `${UI_ICONS.ban}<span>Ban account</span>`;
 
       const amDev = isDevUser(state.userProfile);
       document.getElementById('ctxDevDivider').classList.toggle('hidden', !amDev);
       document.getElementById('ctxToggleModBtn').classList.toggle('hidden', !amDev || isDevUser(target));
       document.getElementById('ctxOpenAdminBtn').classList.toggle('hidden', !amDev);
       document.getElementById('ctxToggleModBtn').innerHTML = isModUser(target)
-        ? '<span>🛡</span><span>Revoke Moderator role</span>'
-        : '<span>🛡</span><span>Grant Moderator role</span>';
+        ? `${UI_ICONS.shield}<span>Revoke Moderator role</span>`
+        : `${UI_ICONS.shield}<span>Grant Moderator role</span>`;
 
       memberCtxMenu.classList.remove('hidden');
       const rect = memberCtxMenu.getBoundingClientRect();
@@ -3877,11 +4286,11 @@
       state.ownerTab = tabName;
       document.querySelectorAll('.owner-nav-btn').forEach(btn => {
         const active = btn.dataset.ownerTab === tabName;
-        btn.className = `owner-nav-btn w-full px-2.5 py-2 rounded-lg text-xs flex items-center gap-2 text-left transition ${active ? 'bg-elevated text-[#eef3ea] font-semibold' : 'text-lichen hover:text-[#eef3ea] hover:bg-white/5 font-medium'}`;
+        btn.className = `owner-nav-btn w-full px-2.5 py-1.5 rounded-md text-xs flex items-center gap-2 text-left transition ${active ? 'bg-white/[0.06] text-[#f4f4f5] font-medium' : 'text-lichen hover:text-[#f4f4f5] hover:bg-white/[0.04] font-normal'}`;
       });
       document.querySelectorAll('.owner-nav-btn-mob').forEach(btn => {
         const active = btn.dataset.ownerTab === tabName;
-        btn.className = `owner-nav-btn-mob px-3 py-1.5 rounded-md text-xs shrink-0 transition ${active ? 'bg-elevated text-[#eef3ea] font-semibold' : 'text-lichen font-medium'}`;
+        btn.className = `owner-nav-btn-mob px-3 py-1.5 rounded-md text-xs shrink-0 transition ${active ? 'bg-white/[0.08] text-[#f4f4f5] font-medium' : 'text-lichen font-normal'}`;
       });
 
       document.getElementById('ownerTabMembers').classList.toggle('hidden', tabName !== 'members');
@@ -3903,8 +4312,8 @@
         document.querySelectorAll('.owner-pill-btn').forEach(b => {
           const active = b.dataset.ownerPill === state.ownerPill;
           b.className = active
-            ? 'owner-pill-btn px-3 py-1 rounded-md border border-roseaccent-400/55 bg-roseaccent-500/35 text-[#eef3ea] text-xs font-semibold transition flex items-center gap-1.5'
-            : 'owner-pill-btn px-3 py-1 rounded-md border border-borderdark bg-rail hover:border-roseaccent-400/35 text-xs text-mist transition flex items-center gap-1.5';
+            ? 'owner-pill-btn px-2.5 py-1 rounded-md bg-white/[0.08] text-[#f4f4f5] text-xs font-medium transition flex items-center gap-1.5'
+            : 'owner-pill-btn px-2.5 py-1 rounded-md bg-white/[0.03] hover:bg-white/[0.06] text-xs text-lichen hover:text-mist transition flex items-center gap-1.5';
         });
         renderOwnerTools();
       });
@@ -3953,30 +4362,30 @@
         const isOnline = Boolean(state.presenceMap[u.uid]?.online);
         const warnCount = Array.isArray(u.warnings) ? u.warnings.length : 0;
         const isMe = u.uid === state.currentUser?.uid;
-        const rankIcon = isDevUser(u) ? '👑' : isModUser(u) ? '🛡' : '•';
+        const rankIcon = (isDevUser(u) || isModUser(u)) ? UI_ICONS.shield : UI_ICONS.dot;
 
         return `
           <button type="button" data-owner-uid="${escapeHtml(u.uid)}"
-            class="w-full px-3 py-2.5 rounded-lg border text-left flex items-center justify-between gap-2 transition ${selected ? 'bg-elevated border-roseaccent-400/45' : 'bg-transparent border-transparent hover:bg-white/[0.04]'}">
+            class="w-full px-2.5 py-2 rounded-md text-left flex items-center justify-between gap-2 transition ${selected ? 'bg-white/[0.07]' : 'bg-transparent hover:bg-white/[0.04]'}">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="relative shrink-0">
-                <div class="w-9 h-9 rounded-lg bg-elevated overflow-hidden flex items-center justify-center">
-                  ${renderAvatarContent(u, 'w-9 h-9', 'text-xs')}
+                <div class="w-8 h-8 rounded-md bg-elevated overflow-hidden flex items-center justify-center">
+                  ${renderAvatarContent(u, 'w-8 h-8', 'text-xs')}
                 </div>
-                <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-[#8fb878]' : 'bg-[#545f4d]'} ring-2 ring-rail"></span>
+                <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full ${isOnline ? 'bg-[#8fb878]' : 'bg-[#545f4d]'} ring-2 ring-rail"></span>
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-xs font-bold text-[#eef3ea] truncate">${escapeHtml(u.username || u.displayName || 'Member')}</span>
-                  ${isMe ? '<span class="px-1.5 py-0.2 rounded bg-white/10 text-[9px] font-mono text-mist">YOU</span>' : ''}
+                  <span class="text-xs font-medium text-[#f4f4f5] truncate">${escapeHtml(u.username || u.displayName || 'Member')}</span>
+                  ${isMe ? '<span class="px-1.5 py-[1px] rounded bg-white/[0.07] text-[9px] font-mono text-lichen">YOU</span>' : ''}
                 </div>
                 <div class="text-[11px] font-mono text-lichen truncate">${escapeHtml(u.email || 'No email')}</div>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              ${warnCount > 0 ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/35 text-[10px] font-mono font-bold text-rose-300">${warnCount}⚠</span>` : ''}
-              ${u.banned ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/25 text-[9px] font-mono font-bold text-rose-200">BAN</span>` : ''}
-              <span class="text-xs text-lichen">${rankIcon}</span>
+              ${warnCount > 0 ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-[10px] font-mono font-medium text-rose-300 inline-flex items-center gap-1">${warnCount}${UI_ICONS.alert}</span>` : ''}
+              ${u.banned ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-[9px] font-mono font-medium text-rose-300">BAN</span>` : ''}
+              <span class="text-lichen/75">${rankIcon}</span>
             </div>
           </button>
         `;
@@ -4063,12 +4472,12 @@
 
           <!-- Moderation Buttons -->
           <div class="p-4 rounded-xl bg-rail border border-borderdark space-y-2.5">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-lichen">Moderation</div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-lichen">Moderation</div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" id="inspWarnBtn" class="px-3 py-1.5 rounded-lg bg-elevated hover:bg-white/10 border border-borderdark text-xs font-medium text-[#eef3ea] transition">⚠️ Warn</button>
-              <button type="button" id="inspMuteBtn" class="px-3 py-1.5 rounded-lg bg-elevated hover:bg-white/10 border border-borderdark text-xs font-medium text-[#eef3ea] transition">🔇 ${u.muted ? 'Unmute' : 'Mute'}</button>
-              <button type="button" id="inspTimeoutBtn" class="px-3 py-1.5 rounded-lg bg-elevated hover:bg-white/10 border border-borderdark text-xs font-medium text-[#eef3ea] transition">⏱ ${isTimedOut ? 'Remove timeout' : 'Time out (10m)'}</button>
-              <button type="button" id="inspGhostBtn" class="px-3 py-1.5 rounded-lg bg-elevated hover:bg-white/10 border border-borderdark text-xs font-medium text-[#eef3ea] transition">👻 ${u.ghosted ? 'Unghost' : 'Ghost'}</button>
+              <button type="button" id="inspWarnBtn" class="px-3 py-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-mist inline-flex items-center gap-1.5 transition">${UI_ICONS.alert}<span>Warn</span></button>
+              <button type="button" id="inspMuteBtn" class="px-3 py-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-mist inline-flex items-center gap-1.5 transition">${UI_ICONS.mute}<span>${u.muted ? 'Unmute' : 'Mute'}</span></button>
+              <button type="button" id="inspTimeoutBtn" class="px-3 py-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-mist inline-flex items-center gap-1.5 transition">${UI_ICONS.clock}<span>${isTimedOut ? 'Remove timeout' : 'Time out (10m)'}</span></button>
+              <button type="button" id="inspGhostBtn" class="px-3 py-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-mist inline-flex items-center gap-1.5 transition">${UI_ICONS.ghost}<span>${u.ghosted ? 'Unghost' : 'Ghost'}</span></button>
             </div>
           </div>
 
@@ -4523,60 +4932,23 @@
     });
 
     /* =========================================================================
-       15. AMBIENT FOREST FIREFLIES / CANOPY MOTES
+       15. CLEAN MATTE SURFACE (Background Particles Disabled)
        ========================================================================= */
     const canvas = document.getElementById('particleCanvas');
-    const ctx = canvas.getContext('2d');
-    const particles = [];
+    const ctx = canvas ? canvas.getContext('2d') : null;
 
     function resizeCanvas() {
+      if (!canvas) return;
       canvas.width = canvas.offsetWidth || window.innerWidth;
       canvas.height = canvas.offsetHeight || window.innerHeight;
     }
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    for (let i = 0; i < 34; i++) {
-      particles.push({
-        x: Math.random() * 1400,
-        y: Math.random() * 900,
-        r: Math.random() * 1.9 + 0.6,
-        vy: -(Math.random() * 0.22 + 0.06),
-        vx: (Math.random() - 0.5) * 0.16,
-        phase: Math.random() * Math.PI * 2,
-        a: Math.random() * 0.42 + 0.12,
-      });
-    }
-
-    function animateParticles(time = 0) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (state.particlesEnabled) {
-        const rgb = THEMES[state.activeThemeId]?.particleRgb || '215, 226, 176';
-        particles.forEach(p => {
-          p.y += p.vy;
-          p.x += p.vx + Math.sin(time * 0.0007 + p.phase) * 0.14;
-          if (p.y < -8) { p.y = canvas.height + 8; p.x = Math.random() * canvas.width; }
-          if (p.x > canvas.width + 8) p.x = -8;
-          if (p.x < -8) p.x = canvas.width + 8;
-
-          const pulse = 0.65 + 0.35 * Math.sin(time * 0.0018 + p.phase);
-          const alpha = p.a * pulse;
-
-          const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.8);
-          glow.addColorStop(0, `rgba(${rgb}, ${alpha})`);
-          glow.addColorStop(1, `rgba(${rgb}, 0)`);
-          ctx.fillStyle = glow;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 3.8, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 0.75, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb}, ${Math.min(1, alpha * 1.4)})`;
-          ctx.fill();
-        });
+    function animateParticles() {
+      if (ctx && canvas) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
-      requestAnimationFrame(animateParticles);
     }
     animateParticles();
 
@@ -4584,6 +4956,7 @@
       state.particlesEnabled = !state.particlesEnabled;
       e.currentTarget.classList.toggle('text-roseaccent-400', state.particlesEnabled);
       e.currentTarget.classList.toggle('text-lichen', !state.particlesEnabled);
+      animateParticles();
     });
   </script>
 
